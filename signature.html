@@ -353,6 +353,26 @@ html[data-theme=light] .brand-mark{--logo-ink:#153651;--logo-line:#173c62;--logo
 @media(max-width:760px) and (orientation:portrait){.brand-mark{height:57px;max-width:120px}}
 @media(max-height:560px) and (orientation:landscape){.brand-mark{height:39px;max-width:100px}}
 
+
+/* Natural-height reverse: measure actual content before the shared-element animation. */
+dialog.measuring-panel[open]{height:auto!important;max-height:none!important;grid-template-rows:auto auto!important}
+dialog.measuring-panel .panel-body{overflow:visible!important;min-height:0!important;max-height:none!important;align-self:start}
+dialog:not(.panel-overflow) .panel-body{overflow:hidden}
+dialog.panel-overflow .panel-body{overflow:auto}
+dialog.compact-panel .panel-body{padding:clamp(12px,2.2vw,24px)}
+dialog.compact-panel .panel-body h2{font-size:clamp(1.35rem,3.3vw,2.2rem);line-height:1.16;margin-bottom:12px}
+dialog.compact-panel .panel-body p{font-size:.94rem;line-height:1.5;margin-bottom:10px}
+dialog.compact-panel .panel-body .rows{margin:12px 0}
+dialog.compact-panel .panel-body details{padding:5px 0}
+@media(orientation:landscape) and (max-height:560px){
+ dialog.landscape-panel .panel-body .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+ dialog.landscape-panel .panel-body .rows article{display:block;padding:8px 0}
+ dialog.landscape-panel .panel-body .rows article h3{margin-bottom:5px}
+ dialog.landscape-panel .panel-body details{padding:3px 0}
+ dialog.landscape-panel .panel-body summary{min-height:32px;padding:5px 0}
+ dialog.landscape-panel .panel-body h2{font-size:clamp(1.2rem,3vw,1.85rem)}
+}
+
 </style></head>
 <body><div class="app"><header><a class="logo" href="./" aria-label="GCG Consultoría, regresar a comparación"><svg class="brand-mark" viewBox="0 0 470 302" role="img" aria-label="GCG Consultoría — Soluciones fiscales y contables"><defs><pattern id="brand-dots" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="4" cy="4" r="1.7" fill="var(--logo-dot)"/><circle cx="11" cy="11" r="1.2" fill="var(--logo-dot)"/></pattern></defs><g transform="translate(0,-15)" stroke-linejoin="round" stroke-width="2.4"><path d="M130 72L181 111 149 125Z M130 190L181 148 149 137Z" fill="var(--logo-cyan)" stroke="var(--logo-cyan)"/><path d="M143 131L219 104 236 132 219 159Z" fill="var(--logo-cyan)" stroke="var(--logo-cyan)"/><path d="M229 70L264 88 245 90Z M229 192L264 174 245 172Z" fill="var(--logo-mid)" stroke="var(--logo-mid)"/><path d="M224 101L244 95 268 132 244 169 224 162 243 132Z" fill="var(--logo-cyan)" stroke="var(--logo-line)"/><path d="M248 94L270 88 292 132 270 175 248 170 276 132Z" fill="var(--logo-mid)" stroke="var(--logo-line)"/><path d="M279 88L307 88 331 132 307 175 279 175 300 132Z" fill="var(--logo-deep)" stroke="var(--logo-line)"/><path d="M143 131L219 104 236 132 219 159Z M224 101L244 95 268 132 244 169 224 162 243 132Z M248 94L270 88 292 132 270 175 248 170 276 132Z M279 88L307 88 331 132 307 175 279 175 300 132Z" fill="url(#brand-dots)" stroke="none"/><g fill="var(--logo-line)" stroke="none"><circle cx="334" cy="92" r="4.3"/><circle cx="344" cy="98" r="2.6"/><circle cx="333" cy="105" r="5.7"/></g></g><text x="235" y="232" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="800" letter-spacing="-1" fill="var(--logo-ink)" textLength="454" lengthAdjust="spacingAndGlyphs">GCG CONSULTORÍA</text><text x="235" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="var(--logo-ink)" textLength="395" lengthAdjust="spacingAndGlyphs">SOLUCIONES FISCALES Y CONTABLES</text></svg></a><div class="top-right"><span class="label">Soluciones fiscales y contables</span><a href="./">Comparar versiones</a><button id="theme" aria-label="Cambiar tema" type="button" style="background:transparent;color:inherit;border:1px solid var(--line);min-width:40px;min-height:40px;border-radius:6px">◐</button></div></header>
 <main class="grid" aria-label="Explorar GCG Consultoría">
@@ -419,19 +439,31 @@ function fitPanel(rect){
  const vh=Math.min(window.visualViewport?.height||window.innerHeight,window.innerHeight);
  const landscape=vw>vh&&vh<=560;
  const margin=landscape?10:vw<=620?12:28;
- const maxW=Math.max(1,Math.min(vw-margin*2,1150)),maxH=Math.max(1,Math.min(vh-margin*2,820));
+ const maxW=Math.max(1,Math.min(vw-margin*2,1150)),maxH=Math.max(1,vh-margin*2);
  const scale=Math.min(maxW/rect.width,maxH/rect.height);
- let width=rect.width*scale,height=rect.height*scale;
- // An ultra-wide source tile cannot keep its exact aspect ratio AND remain readable.
- // Preserve its shape whenever possible, otherwise give the reverse a usable content area.
- const minH=Math.min(maxH,landscape?Math.max(240,maxH*.92):Math.max(340,maxH*.65));
- height=Math.min(maxH,Math.max(height,minH));
  const minW=Math.min(maxW,landscape?Math.max(480,maxW*.70):Math.max(280,maxW*.85));
- width=Math.min(maxW,Math.max(width,minW));
- d.style.width=width+'px';d.style.height=height+'px';
+ let width=Math.min(maxW,Math.max(rect.width*scale,minW));
  d.style.borderRadius=getComputedStyle(trigger).borderRadius;
- d.classList.toggle('compact-panel',height<410);
  d.classList.toggle('landscape-panel',landscape);
+ d.classList.remove('compact-panel');
+ d.classList.add('measuring-panel');
+ d.style.height='auto';
+ function measure(w){
+   d.style.width=w+'px';
+   const head=d.querySelector('.panel-head');
+   return Math.ceil(head.getBoundingClientRect().height+b.getBoundingClientRect().height+2);
+ }
+ let needed=measure(width);
+ // Use the available width before reducing typographic spacing.
+ if(needed>maxH&&width<maxW){width=maxW;needed=measure(width);}
+ if(needed>maxH||landscape){
+   d.classList.add('compact-panel');
+   needed=measure(width);
+ }
+ d.classList.remove('measuring-panel');
+ const height=Math.min(maxH,Math.max(Math.min(rect.height*scale,maxH),needed));
+ d.style.height=Math.ceil(height)+'px';
+ d.classList.toggle('panel-overflow',needed>maxH);
 }
 
 async function unfold(t,opening,sourceRect){
@@ -458,11 +490,11 @@ async function unfold(t,opening,sourceRect){
 }
 async function openPanel(t){
   if(phase!=='idle')return;phase='opening';trigger=t;
-  const rect=snapshotTile(t),key=t.dataset.open;d.dataset.section=key;fitPanel(rect);label.textContent=names[key];b.replaceChildren(document.getElementById(key).content.cloneNode(true));
+  const rect=snapshotTile(t),key=t.dataset.open;d.dataset.section=key;label.textContent=names[key];b.replaceChildren(document.getElementById(key).content.cloneNode(true));
   if(key==='audiencia'){b.querySelectorAll('[data-aud]').forEach(v=>v.addEventListener('click',()=>choose(Number(v.dataset.aud))));choose(0)}
   const animate=!reduced();
   if(animate)d.classList.add('closing');
-  d.showModal();b.scrollTop=0;t.style.visibility='hidden';
+  d.showModal();fitPanel(rect);b.scrollTop=0;t.style.visibility='hidden';
   try{if(animate)await unfold(t,true,rect)}catch(e){motionFront?.remove();motionFront=null}finally{d.classList.remove('closing');phase='open';label.focus({preventScroll:true});}
 }
 async function closePanel(){
@@ -477,4 +509,16 @@ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect(
 
 function setTheme(v){document.documentElement.dataset.theme=v;theme.textContent=v==='light'?'◐':'☀';theme.setAttribute('aria-label',v==='light'?'Activar modo oscuro':'Activar modo claro')}let saved;try{saved=localStorage.getItem('gcg-signature-duotone-theme')}catch{}setTheme(saved==='light'?'light':'dark');theme.addEventListener('click',()=>{const v=document.documentElement.dataset.theme==='light'?'dark':'light';setTheme(v);try{localStorage.setItem('gcg-signature-duotone-theme',v)}catch{}});document.getElementById('year').textContent=new Date().getFullYear();
 window.addEventListener('resize',()=>{if(phase==='open'&&trigger)fitPanel(snapshotTile(trigger));});
+let layoutFrame=0;
+function refreshPanelSize(){
+ if(phase!=='open'||!trigger)return;
+ cancelAnimationFrame(layoutFrame);
+ layoutFrame=requestAnimationFrame(()=>{if(phase==='open'&&trigger)fitPanel(snapshotTile(trigger));});
+}
+b.addEventListener('toggle',refreshPanelSize,true);
+b.addEventListener('load',refreshPanelSize,true);
+b.addEventListener('click',e=>{if(e.target.closest('[data-aud]'))refreshPanelSize();});
+window.visualViewport?.addEventListener('resize',refreshPanelSize);
+document.fonts?.ready.then(refreshPanelSize);
+
 </script></body></html>
