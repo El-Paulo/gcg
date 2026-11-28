@@ -94,24 +94,39 @@ function frames(rect,target){
     {offset:1,transform:t(0,0,1,1,0)}
   ];
 }
-async function unfold(t,opening){
-  const rect=t.getBoundingClientRect(),target=d.getBoundingClientRect();
+
+const MOTION_DURATION=1550;
+function snapshotTile(t){const r=t.getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,height:r.height}}
+async function unfold(t,opening,sourceRect){
+  const rect=sourceRect||snapshotTile(t),target=d.getBoundingClientRect();
   if(!rect.width||!target.width)return;
   motionFront=prepareFront(t,rect,target);
   const faceFrames=[{opacity:1,offset:0},{opacity:1,offset:.24},{opacity:0,offset:.24},{opacity:0,offset:1}];
-  // Linear master clock preserves the duration of each phase; local easing softens each motion.
-  const options={duration:opening?1800:1550,easing:'linear',direction:opening?'normal':'reverse',fill:'both'};
+  // The closing animation is the master; opening traverses its exact timeline backwards.
+  const options={duration:MOTION_DURATION,easing:'linear',direction:opening?'normal':'reverse',fill:'both'};
   const frontAnim=motionFront.animate(faceFrames,options);
   const panelAnim=d.animate(frames(rect,target),options);
-  await Promise.allSettled([frontAnim.finished,panelAnim.finished]);
-  panelAnim.cancel();frontAnim.cancel();motionFront?.remove();motionFront=null;
+  const animations=[frontAnim,panelAnim];
+  try{
+    // Commit the first frame synchronously, before the browser can paint a full-size panel.
+    for(const animation of animations){animation.pause();animation.currentTime=0;}
+    d.getBoundingClientRect();
+    if(opening)d.classList.remove('closing');
+    for(const animation of animations)animation.play();
+    await Promise.allSettled(animations.map(animation=>animation.finished));
+  }finally{
+    for(const animation of animations)animation.cancel();
+    motionFront?.remove();motionFront=null;
+  }
 }
 async function openPanel(t){
   if(phase!=='idle')return;phase='opening';trigger=t;
-  const key=t.dataset.open;label.textContent=names[key];b.replaceChildren(document.getElementById(key).content.cloneNode(true));
+  const rect=snapshotTile(t),key=t.dataset.open;label.textContent=names[key];b.replaceChildren(document.getElementById(key).content.cloneNode(true));
   if(key==='audiencia'){b.querySelectorAll('[data-aud]').forEach(v=>v.addEventListener('click',()=>choose(Number(v.dataset.aud))));choose(0)}
-  d.showModal();b.scrollTop=0;close.focus();t.style.visibility='hidden';
-  try{if(!reduced())await unfold(t,true)}catch(e){motionFront?.remove();motionFront=null}finally{phase='open';}
+  const animate=!reduced();
+  if(animate)d.classList.add('closing');
+  d.showModal();b.scrollTop=0;t.style.visibility='hidden';
+  try{if(animate)await unfold(t,true,rect)}catch(e){motionFront?.remove();motionFront=null}finally{d.classList.remove('closing');phase='open';close.focus();}
 }
 async function closePanel(){
   if(phase!=='open')return;phase='closing';d.classList.add('closing');
