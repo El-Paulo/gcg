@@ -41,6 +41,83 @@ dialog .motion-front .tile:hover{filter:none}
 dialog .panel-head,dialog .panel-body{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){dialog::backdrop{transition:none}}
 
+
+/* Signature / editorial polish. Motion timeline remains unchanged. */
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.app{gap:clamp(9px,1.3vw,18px)}
+.grid{gap:clamp(8px,1.1vw,16px)}
+.tile{border-radius:clamp(12px,1.4vw,20px);padding:clamp(16px,1.85vw,28px);border:1px solid #ffffff16}
+.tile .tag{font-size:clamp(.63rem,.78vw,.75rem);font-weight:600;letter-spacing:.075em;opacity:.85;padding-right:25px;max-width:100%!important}
+.tile strong{font-size:clamp(1.15rem,2.05vw,2.15rem);font-weight:640;letter-spacing:-.028em;line-height:1.15;overflow-wrap:normal;text-wrap:balance;max-width:100%}
+.tile .arrow{border:0;background:#ffffff12;width:32px;height:32px;font-size:1rem;right:14px;top:14px;opacity:.88}
+.tile .art{opacity:.68}
+.hero{padding:clamp(22px,3vw,42px)}
+.hero strong{font-size:clamp(2.5rem,4.9vw,5.2rem);font-weight:700;line-height:1.02;letter-spacing:-.048em;max-width:16ch;text-wrap:balance}
+.hero .sub{line-height:1.45;opacity:.95}
+.about strong{max-width:12ch}
+.profile{background:#f2f6f5;color:#163348}
+.profile .photo{inset:14% 0 auto;width:100%;height:65%;object-position:center top}
+.profile:after{inset:45% 0 0;background:linear-gradient(transparent,#f2f6f5 80%)}
+.profile .bottom{gap:5px}.profile strong{font-weight:670;max-width:15ch}
+.profile .arrow,.contact .arrow{background:#113a5010;border:0}
+.contact strong{max-width:100%}
+dialog[open]{border-radius:24px}
+dialog{background:#f8faf9;color:#163247;border:1px solid #c9d7db;box-shadow:0 24px 80px #0006;--panel-ink:#163247;--panel-muted:#4b6574;--panel-accent:#086487;--panel-rule:#d8e3e5}
+.panel-head{min-height:70px;gap:14px;padding:12px clamp(24px,4vw,52px);background:#f8faf9;border-bottom:1px solid var(--panel-rule)}
+.panel-head strong{color:var(--panel-muted);font-size:.72rem;font-weight:650;letter-spacing:.11em;line-height:1.4;min-width:0}
+.close{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#e8eff0;color:#23465a;font-weight:400;box-shadow:none;transition:background .2s,color .2s}
+.close:hover{background:#d7e5e9;color:#0b3851}
+.close svg{display:block;width:20px;height:20px}
+.close:focus-visible{outline:2px solid #08759a;outline-offset:3px}
+.close:focus:not(:focus-visible){outline:none}
+.panel-body{padding:clamp(28px,4.4vw,62px) clamp(24px,4.6vw,66px) 52px;scrollbar-gutter:auto;line-height:1.65}
+.panel-body h2{font-size:clamp(2.05rem,3.8vw,3.85rem);font-weight:650;line-height:1.14;letter-spacing:-.038em;max-width:23ch;margin:0 0 24px;text-wrap:balance;color:var(--panel-ink)}
+.panel-body h3{font-size:clamp(1.08rem,1.55vw,1.42rem);font-weight:650;line-height:1.35;letter-spacing:-.015em;color:var(--panel-ink)}
+.panel-body p{color:var(--panel-muted);font-size:1rem;line-height:1.75;max-width:62ch;margin-bottom:18px}
+.panel-body .intro{font-size:1.12rem;line-height:1.65;max-width:60ch}
+.panel-body .rows{border-top:1px solid var(--panel-rule);margin:28px 0}
+.panel-body .rows article{padding:22px 0;gap:26px;border-color:var(--panel-rule)}
+.panel-body .rows article p{margin:0}
+.action{max-width:100%;display:inline-flex;align-items:center;justify-content:space-between;gap:14px;background:#086487;color:#fff;font-weight:620;font-size:.92rem;line-height:1.35;border-radius:10px;padding:12px 16px;min-height:46px;text-decoration:none;white-space:normal}
+.action svg{width:18px;height:18px;flex:0 0 18px}
+.action:hover{background:#064b6b}
+.contact-info{gap:0;max-width:650px;margin:28px 0 22px;border-top:1px solid var(--panel-rule)}
+.contact-info a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;color:var(--panel-ink);text-decoration:none;font-size:1rem;font-weight:600;line-height:1.35;padding:17px 0;border-bottom:1px solid var(--panel-rule);overflow-wrap:anywhere}
+.contact-info a span{display:grid;gap:4px;min-width:0}
+.contact-info small{color:var(--panel-muted);font-size:.73rem;letter-spacing:.035em;font-weight:500}
+.contact-info svg{width:19px;height:19px;color:var(--panel-accent)}
+.contact-info a:hover{color:var(--panel-accent)}
+.payment-note{color:var(--panel-muted);font-size:.86rem!important;line-height:1.65!important;margin-top:18px!important}
+.bio{gap:clamp(24px,4vw,52px)}.bio img{background:#edf3f3;border-radius:16px}
+.pick{gap:8px;margin:22px 0}.pick button{border-radius:999px;font-size:.85rem;font-weight:600;line-height:1.3;padding:10px 14px;border-color:#b9cdd4}
+.pick button[aria-pressed=true]{background:#086487;border-color:#086487}
+.response{background:#e9f2f3;border:0;border-radius:14px;padding:22px 24px;margin-top:12px}
+.panel-body details{border-color:var(--panel-rule);padding:13px 0}
+.panel-body summary{font-weight:600;color:var(--panel-ink)}
+@media(min-width:900px) and (min-aspect-ratio:17/10){.hero strong{font-size:clamp(2.2rem,3.8vw,4.5rem)}.tile:not(.hero) strong{font-size:clamp(1.1rem,1.85vw,1.95rem)}}
+@media(max-width:620px) and (orientation:portrait){
+.tile{padding:12px;border-radius:12px}.tile .tag{font-size:.61rem;letter-spacing:.045em;padding-right:16px}.tile .arrow{width:23px;height:23px;right:7px;top:7px;font-size:.85rem}
+.tile:not(.hero) strong{font-size:clamp(1rem,4.1vw,1.38rem);line-height:1.13;letter-spacing:-.025em;max-width:100%}
+.hero{padding:14px 16px}.hero strong{font-size:clamp(1.8rem,6.4vw,2.6rem);max-width:19ch;line-height:1.03}.hero .sub{font-size:.72rem}
+.profile .photo{width:64%;height:100%;inset:0 0 0 auto;object-position:center bottom}.profile:after{inset:0;background:linear-gradient(90deg,#f2f6f5 14%,#f2f6f5a0 55%,transparent)}.profile strong{max-width:9ch!important}
+dialog{width:calc(100vw - 16px);height:calc(100dvh - 20px)}
+dialog[open]{border-radius:20px}
+.panel-head{min-height:62px;padding:9px 20px;gap:12px}
+.panel-head strong{font-size:.69rem;letter-spacing:.09em}
+.panel-body{padding:27px 24px 36px}
+.panel-body h2{font-size:clamp(1.68rem,6.7vw,2.35rem);line-height:1.18;letter-spacing:-.032em;font-weight:650;max-width:none;margin-bottom:24px;text-wrap:pretty}
+.panel-body h3{font-size:1.1rem;line-height:1.4}
+.panel-body p{font-size:.95rem;line-height:1.7}.panel-body .intro{font-size:1.02rem;line-height:1.65}
+.panel-body .rows article{padding:17px 0;gap:7px}.panel-body .rows{margin:20px 0}
+.action{font-size:.85rem;padding:12px 14px;gap:12px;max-width:100%}
+.contact-info{margin-top:25px}.contact-info a{font-size:.93rem;padding:16px 0}
+.response{padding:17px}.pick button{font-size:.8rem}.payment-note{font-size:.83rem!important}
+}
+@media(max-height:680px) and (orientation:portrait){.tile{padding:9px}.tile .tag{font-size:.53rem}.hero strong{font-size:clamp(1.45rem,5.8vw,2.25rem)}.tile:not(.hero) strong{font-size:clamp(.88rem,3.8vw,1.22rem)}}
+@media(max-height:560px) and (orientation:landscape){.tile{padding:9px}.tile .tag{font-size:.52rem;letter-spacing:.035em}.tile .arrow{width:20px;height:20px;top:7px;right:7px}.hero strong{font-size:clamp(1.45rem,3.25vw,2.8rem)}.tile:not(.hero) strong{font-size:clamp(.85rem,1.85vw,1.5rem)}.panel-head{min-height:54px;padding:5px 24px}.panel-body{padding:22px 28px 32px}}
+/* The motion clone inherits the revised tile styling without adding its own transitions. */
+dialog .motion-front .tile{transition:none}
+
 </style></head>
 <body><div class="app"><header><a class="logo" href="./" aria-label="GCG Consultoría, regresar a comparación"><img src="v3/assets/logo-gcg.jpeg" alt="GCG Consultoría"></a><div class="top-right"><span class="label">Soluciones fiscales y contables</span><a href="./">Comparar versiones</a><button id="theme" aria-label="Cambiar tema" type="button" style="background:transparent;color:inherit;border:1px solid var(--line);min-width:40px;min-height:40px;border-radius:6px">◐</button></div></header>
 <main class="grid" aria-label="Explorar GCG Consultoría">
@@ -53,7 +130,7 @@ dialog .panel-head,dialog .panel-body{position:relative;z-index:1}
 <button class="tile values" data-open="valores" aria-haspopup="dialog"><svg class="art" viewBox="0 0 260 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#8cd6f0" fill="none" opacity=".5"><path d="M145 0L255 65 145 130 35 65ZM145 45L255 110 145 175 35 110ZM145 0V175M255 65V110M35 65V110"/></g></svg><span class="tag">06 / Filosofía</span><strong>Nuestros pilares</strong><span class="arrow" aria-hidden="true">↗</span></button>
 <button class="tile contact" data-open="contacto" aria-haspopup="dialog"><svg class="art" viewBox="0 0 260 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M155 8L280 90 155 172 190 90Z" fill="#1299b6" opacity=".4"/><path d="M195 8L320 90 195 172 230 90Z" fill="none" stroke="#167c96" opacity=".55"/></svg><span class="tag">07 / Hablemos</span><strong>Contáctenos</strong><span class="arrow" aria-hidden="true">↗</span></button>
 </main><footer><span>© <span id="year">2026</span> GCG Consultoría</span><span class="foot-hint">Selecciona una sección para explorarla</span><a class="footer-link" href="./?design=signature#comentarios">Comentar Signature ↗</a></footer></div>
-<dialog id="detail" aria-labelledby="dialog-label"><div class="panel-head"><strong id="dialog-label">GCG Consultoría</strong><button class="close" id="close" type="button" autofocus>← Volver al mosaico <span aria-hidden="true">×</span></button></div><div class="panel-body" id="body"></div></dialog>
+<dialog id="detail" aria-labelledby="dialog-label"><div class="panel-head"><strong id="dialog-label">GCG Consultoría</strong><button class="close" id="close" type="button" aria-label="Cerrar sección y volver al mosaico" title="Volver al mosaico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="panel-body" id="body"></div></dialog>
 <template id="inicio"><h2>El lado humano de tus finanzas.</h2><p class="intro">Detrás de cada número hay una persona, una familia y un proyecto. Transformamos la complejidad contable y fiscal en claridad estratégica.</p><p>Queremos que entiendas tus números y recuperes tiempo para dedicarlo a lo que realmente importa.</p><a class="action" href="https://wa.me/526121674579?text=Hola%20Gerardo%2C%20me%20gustar%C3%ADa%20hablar%20de%20mis%20finanzas.">Hablemos de tus finanzas ↗</a></template>
 <template id="nosotros"><h2>Contabilidad que te ayuda a decidir.</h2><p class="intro">En GCG Consultoría entendemos que detrás de cada RFC hay un proyecto de vida, una familia y un sueño empresarial.</p><p>Brindamos a personas físicas y MiPymes la claridad necesaria para navegar el mundo fiscal con confianza. No solo presentamos declaraciones: también diseñamos estrategias que protegen tu patrimonio y optimizan tus recursos.</p><p>Nos ocupamos de la complejidad para que tú puedas concentrarte en crecer.</p></template>
 <template id="gerardo"><div class="bio"><div><h2>Gerardo Ceja García</h2><p class="intro">Licenciado en Contaduría y Finanzas Públicas.</p><p>Cédula Profesional Federal 14306735.</p><p>Asesoría humana, precisión técnica y visión de negocio.</p><a class="action" href="https://wa.me/526121674579">Hablar con Gerardo ↗</a></div><img src="v3/assets/gerardo-ceja-clean.png" alt="Gerardo Ceja García"></div></template>
@@ -61,7 +138,7 @@ dialog .panel-head,dialog .panel-body{position:relative;z-index:1}
 <template id="servicios"><h2>De lo complejo a lo claro.</h2><p class="intro">Soluciones fiscales y contables pensadas para tus necesidades reales.</p><div class="rows"><article><h3>Gestión integral de impuestos</h3><p>Atención de obligaciones fiscales y gestión ante el SAT con enfoque en orden y cumplimiento.</p></article><article><h3>Contabilidad para MiPymes y emprendedores</h3><p>Información financiera útil para saber dónde está parado tu negocio.</p></article><article><h3>Planeación fiscal preventiva</h3><p>Estrategias legales para anticiparte, identificar beneficios aplicables y cuidar tus recursos.</p></article></div><a class="action" href="https://wa.me/526121674579">Consultar servicios ↗</a></template>
 <template id="beneficios"><h2>Más tranquilidad. Más posibilidades.</h2><div class="rows"><article><h3>Reduce la incertidumbre fiscal</h3><p>Seguimiento de tu situación fiscal para anticipar obligaciones y disminuir sorpresas.</p></article><article><h3>Recupera tu tiempo</h3><p>Delega la carga contable para dedicarte a tu familia, clientes y proyectos.</p></article><article><h3>Optimiza tus recursos</h3><p>Identifica deducciones y beneficios fiscales aplicables, dentro de la ley.</p></article><article><h3>Decide con claridad</h3><p>Reportes simples y útiles para comprender tu negocio y crecer con pasos firmes.</p></article></div></template>
 <template id="valores"><h2>Nuestros pilares de valor.</h2><div class="rows"><article><h3>Asesoría humana</h3><p>Hablamos tu idioma, sin tecnicismos innecesarios.</p></article><article><h3>Precisión técnica</h3><p>Tu contabilidad en manos de expertos actualizados.</p></article><article><h3>Visión de negocio</h3><p>No solo llenamos formularios, optimizamos tus recursos.</p></article></div><details><summary>Nuestra misión</summary><p>Transformar la complejidad fiscal en estrategias claras y simples que brinden tranquilidad a nuestros clientes y potencien su crecimiento empresarial.</p></details><details><summary>Nuestra visión</summary><p>Ser el socio estratégico e innovador preferido por las MiPymes, redefiniendo la contabilidad como una herramienta de éxito y no solo de cumplimiento.</p></details><details><summary>Nuestros valores</summary><p>Ética e integridad, claridad radical, proactividad y compromiso con el crecimiento.</p></details></template>
-<template id="contacto"><h2>Cuéntanos qué necesitas y revisemos cómo podemos ayudarte.</h2><a class="action" href="https://wa.me/526121674579?text=Hola%20Gerardo%2C%20quisiera%20informaci%C3%B3n%20sobre%20tus%20servicios.">Iniciar conversación por WhatsApp ↗</a><div class="contact-info"><a href="tel:+526121674579">Teléfono: 612 167 45 79</a><a href="mailto:cejagarcía20@gmail.com">Correo: cejagarcía20@gmail.com</a></div><p style="margin-top:24px">Aceptamos pagos en efectivo, tarjeta de crédito o débito, así como transferencias.</p></template>
+<template id="contacto"><h2>Cuéntanos qué necesitas y revisemos cómo podemos ayudarte.</h2><a class="action" href="https://wa.me/526121674579?text=Hola%20Gerardo%2C%20quisiera%20informaci%C3%B3n%20sobre%20tus%20servicios."><span>Conversar por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><div class="contact-info"><a href="tel:+526121674579"><span><small>Teléfono</small>612 167 45 79</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a href="mailto:cejagarcía20@gmail.com"><span><small>Correo electrónico</small>cejagarcía20@gmail.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div><p class="payment-note">Aceptamos pagos en efectivo, tarjeta de crédito o débito, así como transferencias.</p></template>
 <script>
 const d=document.getElementById('detail'),b=document.getElementById('body'),label=document.getElementById('dialog-label'),close=document.getElementById('close'),theme=document.getElementById('theme');let trigger=null;
 const names={inicio:'GCG Consultoría',nosotros:'Quiénes somos',gerardo:'Tu asesor',audiencia:'¿Para quién?',servicios:'Servicios',beneficios:'Beneficios',valores:'Nuestros pilares',contacto:'Contáctenos'};
