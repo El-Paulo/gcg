@@ -32,7 +32,7 @@ header{min-height:0}.logo{width:auto;padding:4px 9px;border-radius:8px;flex:none
 @media (max-width:620px) and (orientation:portrait){.app{padding:max(9px,env(safe-area-inset-top)) 10px max(9px,env(safe-area-inset-bottom));gap:8px}.logo img{height:46px;max-width:124px}.logo{padding:3px 6px}.hero strong{font-size:clamp(1.85rem,6.6vw,2.85rem);max-width:18ch}.profile .photo{width:66%;height:100%;inset:0 0 0 auto;object-position:center bottom}.profile:after{inset:0;background:linear-gradient(90deg,#e8f1f3 15%,#e8f1f380 55%,transparent 100%)}.profile strong{max-width:8ch}.tile:hover{transform:none}}
 @media(max-height:680px) and (orientation:portrait){.hero strong{font-size:clamp(1.55rem,6vw,2.4rem)}.logo img{height:38px}}
 dialog[open]{animation:none;transform-origin:center;isolation:isolate;border-radius:20px}
-dialog::backdrop{transition:background .42s,backdrop-filter .42s}
+dialog::backdrop{transition:background .85s ease,backdrop-filter .85s ease}
 dialog.motion::backdrop{background:#07101cbb;backdrop-filter:blur(7px)}
 dialog.closing::backdrop{background:transparent;backdrop-filter:blur(0)}
 dialog .motion-front{position:absolute;inset:0;overflow:hidden;z-index:4;pointer-events:none;border-radius:inherit}
@@ -78,18 +78,29 @@ function prepareFront(t,rect,target){
   face.style.width=rect.width+'px';face.style.height=rect.height+'px';face.style.transform='scale('+target.width/rect.width+','+target.height/rect.height+')';
   outer.append(face);d.append(outer);return outer;
 }
+
 function frames(rect,target){
   const dx=rect.left+rect.width/2-target.left-target.width/2,dy=rect.top+rect.height/2-target.top-target.height/2;
   const sx=rect.width/target.width,sy=rect.height/target.height;
-  const t=(x,y,w,h,angle)=>'perspective(1600px) translate3d('+x+'px,'+y+'px,0) rotateY('+angle+'deg) scale('+w+','+h+')';
-  return [{offset:0,transform:t(dx,dy,sx,sy,0)},{offset:.48,transform:t(dx*.14,dy*.14,.84,.84,-72)},{offset:.62,transform:t(dx*.04,dy*.04,.94,.94,-35)},{offset:1,transform:t(0,0,1,1,0)}];
+  const t=(x,y,w,h,angle)=>'perspective(1800px) translate3d('+x+'px,'+y+'px,0) rotateY('+angle+'deg) scale('+w+','+h+')';
+  // Phase 1: turn at the tile's original position and size.
+  // Swap faces only when edge-on. Phase 2: move and enlarge the revealed face.
+  return [
+    {offset:0,transform:t(dx,dy,sx,sy,0),easing:'cubic-bezier(.42,0,.65,1)'},
+    {offset:.24,transform:t(dx,dy,sx,sy,-90)},
+    {offset:.24,transform:t(dx,dy,sx,sy,90),easing:'cubic-bezier(.35,0,.58,1)'},
+    {offset:.48,transform:t(dx,dy,sx,sy,0)},
+    {offset:.52,transform:t(dx,dy,sx,sy,0),easing:'cubic-bezier(.4,0,.2,1)'},
+    {offset:1,transform:t(0,0,1,1,0)}
+  ];
 }
 async function unfold(t,opening){
   const rect=t.getBoundingClientRect(),target=d.getBoundingClientRect();
   if(!rect.width||!target.width)return;
   motionFront=prepareFront(t,rect,target);
-  const faceFrames=[{opacity:1,offset:0},{opacity:1,offset:.43},{opacity:0,offset:.57},{opacity:0,offset:1}];
-  const options={duration:opening?570:450,easing:'cubic-bezier(.22,.78,.25,1)',direction:opening?'normal':'reverse',fill:'both'};
+  const faceFrames=[{opacity:1,offset:0},{opacity:1,offset:.24},{opacity:0,offset:.24},{opacity:0,offset:1}];
+  // Linear master clock preserves the duration of each phase; local easing softens each motion.
+  const options={duration:opening?1800:1550,easing:'linear',direction:opening?'normal':'reverse',fill:'both'};
   const frontAnim=motionFront.animate(faceFrames,options);
   const panelAnim=d.animate(frames(rect,target),options);
   await Promise.allSettled([frontAnim.finished,panelAnim.finished]);
