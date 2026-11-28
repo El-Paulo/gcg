@@ -378,16 +378,25 @@ dialog.compact-panel .panel-body details{padding:5px 0}
 html[data-theme=light] .brand-mark{--logo-outline:#244a73;--logo-deep:#153657}
 @media(max-height:560px) and (orientation:landscape){.brand-right-edge{stroke-width:.85px}}
 
-/* Keep the back face at normal font size; the card acts as a moving reveal mask. */
+/* Fixed-size reverse behind an animated clipping aperture. */
 dialog.revealing-panel[open]{
-  overflow:hidden!important;grid-template-rows:var(--motion-head-height) var(--motion-body-height)!important;
+  position:fixed!important;right:auto!important;bottom:auto!important;
+  left:var(--motion-left);top:var(--motion-top);margin:0!important;
+  overflow:hidden!important;transition:none!important;
 }
-dialog.revealing-panel .panel-head,dialog.revealing-panel .panel-body{
-  box-sizing:border-box;width:var(--motion-inner-width)!important;max-width:none!important;
-  min-width:var(--motion-inner-width)!important;justify-self:start;
-}
-dialog.revealing-panel .panel-body{height:var(--motion-body-height)!important;min-height:var(--motion-body-height)!important;overflow:hidden!important}
 dialog.revealing-panel .motion-front .tile{transform:none!important}
+dialog.revealing-panel .panel-body{overflow:hidden!important}
+dialog::backdrop{backdrop-filter:blur(4px);background:#07101c88}
+dialog.motion::backdrop{backdrop-filter:blur(4px);background:#07101c88}
+dialog.closing::backdrop{background:transparent;backdrop-filter:blur(0)}
+@media(orientation:landscape) and (max-height:560px){
+ dialog.landscape-panel .panel-head{min-height:44px;padding-block:0}
+ dialog.landscape-panel .panel-body{padding:12px 20px 16px}
+ dialog.landscape-panel .panel-body .rows{margin:8px 0}
+ dialog.landscape-panel .panel-body .rows article{padding:7px 0}
+ dialog.landscape-panel .panel-body .rows article p{margin:0;line-height:1.4}
+ dialog.landscape-panel .panel-body h2{margin-bottom:9px}
+}
 </style></head>
 <body><div class="app"><header><a class="logo" href="./" aria-label="GCG Consultoría, regresar a comparación"><svg class="brand-mark" viewBox="0 0 470 302" role="img" aria-label="GCG Consultoría — Soluciones fiscales y contables"><defs><pattern id="brand-dots" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="4" cy="4" r="1.7" fill="var(--logo-dot)"/><circle cx="11" cy="11" r="1.2" fill="var(--logo-dot)"/></pattern></defs><g transform="translate(0,-15)" stroke-linejoin="round" stroke-width="2.4"><path d="M130 72L181 111 149 125Z M130 190L181 148 149 137Z" fill="var(--logo-cyan)" stroke="var(--logo-cyan)"/><path d="M143 131L219 104 236 132 219 159Z" fill="var(--logo-cyan)" stroke="var(--logo-cyan)"/><path d="M229 70L264 88 245 90Z M229 192L264 174 245 172Z" fill="var(--logo-mid)" stroke="var(--logo-mid)"/><path d="M224 101L244 95 268 132 244 169 224 162 243 132Z" fill="var(--logo-cyan)" stroke="var(--logo-line)"/><path d="M248 94L270 88 292 132 270 175 248 170 276 132Z" fill="var(--logo-mid)" stroke="var(--logo-line)"/><path class="brand-right-edge" d="M279 88L307 88 331 132 307 175 279 175 300 132Z" fill="var(--logo-deep)" stroke="var(--logo-outline)" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M143 131L219 104 236 132 219 159Z M224 101L244 95 268 132 244 169 224 162 243 132Z M248 94L270 88 292 132 270 175 248 170 276 132Z M279 88L307 88 331 132 307 175 279 175 300 132Z" fill="url(#brand-dots)" stroke="none"/><g fill="var(--logo-line)" stroke="none"><circle cx="334" cy="92" r="4.3"/><circle cx="344" cy="98" r="2.6"/><circle cx="333" cy="105" r="5.7"/></g></g><text x="235" y="232" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="800" letter-spacing="-1" fill="var(--logo-ink)" textLength="454" lengthAdjust="spacingAndGlyphs">GCG CONSULTORÍA</text><text x="235" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="var(--logo-ink)" textLength="395" lengthAdjust="spacingAndGlyphs">SOLUCIONES FISCALES Y CONTABLES</text></svg></a><div class="top-right"><span class="label">Soluciones fiscales y contables</span><a href="./">Comparar versiones</a><button id="theme" aria-label="Cambiar tema" type="button" style="background:transparent;color:inherit;border:1px solid var(--line);min-width:40px;min-height:40px;border-radius:6px">◐</button></div></header>
 <main class="grid" aria-label="Explorar GCG Consultoría">
@@ -426,26 +435,31 @@ function prepareFront(t,rect,target){
   outer.append(face);d.append(outer);return outer;
 }
 
-function frames(rect,target){
-  const dx=rect.left+rect.width/2-target.left-target.width/2,dy=rect.top+rect.height/2-target.top-target.height/2;
-  const zoom=Math.min(target.width/rect.width,target.height/rect.height);
-  const zw=Math.min(target.width,rect.width*zoom),zh=Math.min(target.height,rect.height*zoom);
+function frames(rect,target,radius){
+  const w0=Math.min(rect.width,target.width),h0=Math.min(rect.height,target.height);
+  const zoom=Math.min(target.width/w0,target.height/h0);
+  const zw=Math.min(target.width,w0*zoom),zh=Math.min(target.height,h0*zoom);
+  const x0=rect.left+(rect.width-w0)/2,y0=rect.top+(rect.height-h0)/2;
+  const zx=target.left+(target.width-zw)/2,zy=target.top+(target.height-zh)/2;
   const stretch=Math.abs(zw-target.width)>.5||Math.abs(zh-target.height)>.5;
   const smooth='cubic-bezier(.42,0,.58,1)';
-  // Animate the real dimensions of the shell, never scale the text.
+  // The dialog is fully laid out at its final dimensions throughout the animation.
+  // Only its position, rotation and visible aperture change; no text or box scaling.
   const k=(offset,x,y,w,height,angle,easing)=>({
-    offset,width:w+'px',height:height+'px',
-    transform:'perspective(1800px) translate3d('+x+'px,'+y+'px,0) rotateY('+angle+'deg)',
+    offset,left:x+'px',top:y+'px',
+    clipPath:'inset(0px '+Math.max(0,target.width-w)+'px '+Math.max(0,target.height-height)+'px 0px round '+radius+')',
+    transformOrigin:(w/2)+'px '+(height/2)+'px',
+    transform:angle===0?'none':'perspective(1800px) rotateY('+angle+'deg)',
     ...(easing?{easing}:{})
   });
   return [
-    k(0,dx,dy,rect.width,rect.height,0,'cubic-bezier(.42,0,.65,1)'),
-    k(.20,dx,dy,rect.width,rect.height,-90),
-    k(.20,dx,dy,rect.width,rect.height,90,'cubic-bezier(.35,0,.58,1)'),
-    k(.40,dx,dy,rect.width,rect.height,0),
-    k(.43,dx,dy,rect.width,rect.height,0,smooth),
-    k(stretch?.77:1,0,0,zw,zh,0,smooth),
-    ...(stretch?[k(1,0,0,target.width,target.height,0)]:[])
+    k(0,x0,y0,w0,h0,0,'cubic-bezier(.42,0,.65,1)'),
+    k(.20,x0,y0,w0,h0,-90),
+    k(.20,x0,y0,w0,h0,90,'cubic-bezier(.35,0,.58,1)'),
+    k(.40,x0,y0,w0,h0,0),
+    k(.43,x0,y0,w0,h0,0,smooth),
+    k(stretch?.77:1,zx,zy,zw,zh,0,smooth),
+    ...(stretch?[k(1,target.left,target.top,target.width,target.height,0)]:[])
   ];
 }
 
@@ -486,18 +500,17 @@ function fitPanel(rect){
 async function unfold(t,opening,sourceRect){
   const rect=sourceRect||snapshotTile(t),target=d.getBoundingClientRect();
   if(!rect.width||!target.width)return;
-  // Freeze the final typesetting, and reveal it through the growing shell.
-  const head=d.querySelector('.panel-head');
-  d.style.setProperty('--motion-inner-width',d.clientWidth+'px');
-  d.style.setProperty('--motion-head-height',head.getBoundingClientRect().height+'px');
-  d.style.setProperty('--motion-body-height',b.getBoundingClientRect().height+'px');
+  // Position the final-sized dialog explicitly; the aperture reveals it from top to bottom.
+  const radius=getComputedStyle(d).borderTopLeftRadius;
+  d.style.setProperty('--motion-left',target.left+'px');
+  d.style.setProperty('--motion-top',target.top+'px');
   d.classList.add('revealing-panel');
   motionFront=prepareFront(t,rect,target);
   const faceFrames=[{opacity:1,offset:0},{opacity:1,offset:.20},{opacity:0,offset:.20},{opacity:0,offset:1}];
   // The closing animation is the master; opening traverses its exact timeline backwards.
   const options={duration:MOTION_DURATION,easing:'linear',direction:opening?'normal':'reverse',fill:'both'};
   const frontAnim=motionFront.animate(faceFrames,options);
-  const panelAnim=d.animate(frames(rect,target),options);
+  const panelAnim=d.animate(frames(rect,target,radius),options);
   const animations=[frontAnim,panelAnim];
   try{
     // Commit the first frame synchronously, before the browser can paint a full-size panel.
