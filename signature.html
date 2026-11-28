@@ -394,20 +394,25 @@ function prepareFront(t,rect,target){
 function frames(rect,target){
   const dx=rect.left+rect.width/2-target.left-target.width/2,dy=rect.top+rect.height/2-target.top-target.height/2;
   const sx=rect.width/target.width,sy=rect.height/target.height;
+  // First zoom uniformly until one dimension reaches its final size.
+  // Only then extend the remaining dimension to the readable panel size.
+  const zoom=Math.min(target.width/rect.width,target.height/rect.height);
+  const zx=Math.min(1,sx*zoom),zy=Math.min(1,sy*zoom);
+  const stretch=Math.abs(zx-1)>.004||Math.abs(zy-1)>.004;
   const t=(x,y,w,h,angle)=>'perspective(1800px) translate3d('+x+'px,'+y+'px,0) rotateY('+angle+'deg) scale('+w+','+h+')';
-  // Phase 1: turn at the tile's original position and size.
-  // Swap faces only when edge-on. Phase 2: move and enlarge the revealed face.
+  const smooth='cubic-bezier(.42,0,.58,1)';
   return [
     {offset:0,transform:t(dx,dy,sx,sy,0),easing:'cubic-bezier(.42,0,.65,1)'},
-    {offset:.24,transform:t(dx,dy,sx,sy,-90)},
-    {offset:.24,transform:t(dx,dy,sx,sy,90),easing:'cubic-bezier(.35,0,.58,1)'},
-    {offset:.48,transform:t(dx,dy,sx,sy,0)},
-    {offset:.52,transform:t(dx,dy,sx,sy,0),easing:'cubic-bezier(.4,0,.2,1)'},
-    {offset:1,transform:t(0,0,1,1,0)}
+    {offset:.20,transform:t(dx,dy,sx,sy,-90)},
+    {offset:.20,transform:t(dx,dy,sx,sy,90),easing:'cubic-bezier(.35,0,.58,1)'},
+    {offset:.40,transform:t(dx,dy,sx,sy,0)},
+    {offset:.43,transform:t(dx,dy,sx,sy,0),easing:smooth},
+    {offset:stretch?.77:1,transform:t(0,0,zx,zy,0),easing:smooth},
+    ...(stretch?[{offset:1,transform:t(0,0,1,1,0)}]:[])
   ];
 }
 
-const MOTION_DURATION=1550;
+const MOTION_DURATION=2100;
 function snapshotTile(t){const r=t.getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,height:r.height}}
 function fitPanel(rect){
  const vw=document.documentElement.clientWidth;
@@ -433,7 +438,7 @@ async function unfold(t,opening,sourceRect){
   const rect=sourceRect||snapshotTile(t),target=d.getBoundingClientRect();
   if(!rect.width||!target.width)return;
   motionFront=prepareFront(t,rect,target);
-  const faceFrames=[{opacity:1,offset:0},{opacity:1,offset:.24},{opacity:0,offset:.24},{opacity:0,offset:1}];
+  const faceFrames=[{opacity:1,offset:0},{opacity:1,offset:.20},{opacity:0,offset:.20},{opacity:0,offset:1}];
   // The closing animation is the master; opening traverses its exact timeline backwards.
   const options={duration:MOTION_DURATION,easing:'linear',direction:opening?'normal':'reverse',fill:'both'};
   const frontAnim=motionFront.animate(faceFrames,options);
