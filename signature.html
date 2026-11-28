@@ -320,6 +320,31 @@ dialog[data-section="contacto"]{--panel-bg:#f8f5ed;--panel-ink:#25394c;--panel-m
 }
 dialog .motion-front .tile{transition:none}
 
+
+/* Responsive readability: center the portrait and keep expanded panels usable. */
+@media(max-width:760px) and (orientation:portrait){
+ .profile .portrait-window{inset:0 0 28%;display:grid;place-items:center;background:#eef1f3}
+ .profile .photo{position:absolute;inset:0!important;width:100%!important;height:100%!important;object-fit:contain;object-position:50% 50%;transform:scale(1.14);transform-origin:50% 50%;mix-blend-mode:multiply}
+ .profile .tag{background:#f0f3f5b8;max-width:calc(100% - 35px)!important}
+ .profile .bottom{padding:10px 11px;min-height:28%;align-content:center}
+ .profile .bottom strong{max-width:100%!important}
+}
+dialog.landscape-panel .panel-head{min-height:48px;padding:2px 20px;gap:10px}
+dialog.landscape-panel .panel-head strong{font-size:1.15rem}
+dialog.landscape-panel .panel-body{padding:12px 22px 20px;overscroll-behavior:contain}
+dialog.landscape-panel .panel-body h2{font-size:clamp(1.3rem,3.3vw,1.9rem);line-height:1.15;max-width:100%;margin-bottom:10px;text-wrap:balance}
+dialog.landscape-panel .panel-body p,dialog.landscape-panel .panel-body .intro{font-size:.91rem;line-height:1.5;margin-bottom:9px;max-width:76ch}
+dialog.landscape-panel .panel-body .rows{margin:10px 0}
+dialog.landscape-panel .panel-body .rows article{padding:10px 0;gap:15px}
+dialog.landscape-panel .panel-body h3{font-size:1.05rem}
+dialog.landscape-panel .action{min-height:40px;font-size:.85rem;padding:8px 12px;margin-top:6px}
+dialog.landscape-panel .bio{grid-template-columns:1fr .65fr;gap:16px}
+dialog.landscape-panel .bio img{max-height:145px;object-fit:contain}
+dialog.landscape-panel .contact-info{margin:12px 0}
+dialog.landscape-panel .contact-info a{padding:10px 0}
+dialog.landscape-panel .pick{margin:10px 0;gap:6px}
+dialog.landscape-panel .response{padding:12px 16px}
+
 </style></head>
 <body><div class="app"><header><a class="logo" href="./" aria-label="GCG Consultoría, regresar a comparación"><img src="v3/assets/logo-gcg.jpeg" alt="GCG Consultoría"></a><div class="top-right"><span class="label">Soluciones fiscales y contables</span><a href="./">Comparar versiones</a><button id="theme" aria-label="Cambiar tema" type="button" style="background:transparent;color:inherit;border:1px solid var(--line);min-width:40px;min-height:40px;border-radius:6px">◐</button></div></header>
 <main class="grid" aria-label="Explorar GCG Consultoría">
@@ -377,15 +402,23 @@ function frames(rect,target){
 const MOTION_DURATION=1550;
 function snapshotTile(t){const r=t.getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,height:r.height}}
 function fitPanel(rect){
- // Uniform scaling: preserve width/height at all stages, fit within the visible viewport.
  const vw=document.documentElement.clientWidth;
- const vh=window.visualViewport?.height||window.innerHeight;
- const margin=vw<=620?12:28;
- const scale=Math.min((vw-margin*2)/rect.width,(vh-margin*2)/rect.height,1150/rect.width,820/rect.height);
- const width=Math.max(1,rect.width*scale),height=Math.max(1,rect.height*scale);
+ const vh=Math.min(window.visualViewport?.height||window.innerHeight,window.innerHeight);
+ const landscape=vw>vh&&vh<=560;
+ const margin=landscape?10:vw<=620?12:28;
+ const maxW=Math.max(1,Math.min(vw-margin*2,1150)),maxH=Math.max(1,Math.min(vh-margin*2,820));
+ const scale=Math.min(maxW/rect.width,maxH/rect.height);
+ let width=rect.width*scale,height=rect.height*scale;
+ // An ultra-wide source tile cannot keep its exact aspect ratio AND remain readable.
+ // Preserve its shape whenever possible, otherwise give the reverse a usable content area.
+ const minH=Math.min(maxH,landscape?Math.max(240,maxH*.92):Math.max(340,maxH*.65));
+ height=Math.min(maxH,Math.max(height,minH));
+ const minW=Math.min(maxW,landscape?Math.max(480,maxW*.70):Math.max(280,maxW*.85));
+ width=Math.min(maxW,Math.max(width,minW));
  d.style.width=width+'px';d.style.height=height+'px';
  d.style.borderRadius=getComputedStyle(trigger).borderRadius;
  d.classList.toggle('compact-panel',height<410);
+ d.classList.toggle('landscape-panel',landscape);
 }
 
 async function unfold(t,opening,sourceRect){
@@ -430,4 +463,5 @@ d.addEventListener('close',()=>{if(trigger){trigger.style.visibility='';trigger.
 d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}});
 
 function setTheme(v){document.documentElement.dataset.theme=v;theme.textContent=v==='light'?'◐':'☀';theme.setAttribute('aria-label',v==='light'?'Activar modo oscuro':'Activar modo claro')}let saved;try{saved=localStorage.getItem('gcg-signature-duotone-theme')}catch{}setTheme(saved==='light'?'light':'dark');theme.addEventListener('click',()=>{const v=document.documentElement.dataset.theme==='light'?'dark':'light';setTheme(v);try{localStorage.setItem('gcg-signature-duotone-theme',v)}catch{}});document.getElementById('year').textContent=new Date().getFullYear();
+window.addEventListener('resize',()=>{if(phase==='open'&&trigger)fitPanel(snapshotTile(trigger));});
 </script></body></html>
