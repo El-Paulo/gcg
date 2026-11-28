@@ -130,42 +130,59 @@ dialog .motion-front .tile{transition:none}
 @media(max-height:560px) and (orientation:landscape){.panel-head{min-height:54px;padding:5px 24px}}
 
 
-/* Signature / restrained brand palette, neutral surfaces and quiet graphics */
-:root{--bg:#e9eef0;--ink:#213e51;--muted:#536977;--line:#c7d2d8;--focus:#176b93;--surface-neutral:#f8fafb;--surface-blue:#e3ebef;--surface-mid:#e9eef1;--tile-ink:#263f50;--tile-muted:#526c7b;--tile-line:#cfdbe0;--tile-art:#426b80;--hero-bg:#294b60;--hero-ink:#f7fafb;--hero-accent:#c1e3ed;--contact-bg:#d2e6eb;color-scheme:light}
-html[data-theme=light]{--bg:#e9eef0;--ink:#213e51;--muted:#536977;--line:#c7d2d8;--focus:#176b93;color-scheme:light}
-html[data-theme=dark]{color-scheme:dark;--bg:#1b262e;--ink:#e2eaee;--muted:#aebec7;--line:#43545e;--focus:#a1d5e8;--surface-neutral:#2b3943;--surface-blue:#344650;--surface-mid:#303e47;--tile-ink:#e4edf1;--tile-muted:#b7c8d1;--tile-line:#465963;--tile-art:#9ebdc9;--hero-bg:#2f4b5a;--hero-ink:#f2f6f8;--hero-accent:#bcdee8;--contact-bg:#3c5663}
+
+/* Signature / warm, balanced brand palette */
+:root,html[data-theme=light]{
+  --bg:#eeece6;--ink:#292e2e;--muted:#5d625e;--line:#d4d1c9;--focus:#245f85;
+  --tile-ink:#2c3533;--tile-muted:#545e58;--tile-line:#d7d5cc;
+  --tile-art:#7b897e;--hero-bg:#24465b;--hero-ink:#f8f8f4;--hero-accent:#bbdfea;
+  color-scheme:light
+}
+html[data-theme=dark]{
+  color-scheme:dark;--bg:#222522;--ink:#eeeee6;--muted:#bfc3b9;--line:#4e554e;
+  --focus:#b3d8ea;--tile-ink:#eeeee6;--tile-muted:#c0c6bc;--tile-line:#4a5148;
+  --tile-art:#b5c3b3;--hero-bg:#29495c;--hero-ink:#f5f7f4;--hero-accent:#b9dce9
+}
 body{background:var(--bg)}
-.tile{color:var(--tile-ink);border-color:var(--tile-line);box-shadow:none}
+.tile{color:var(--tile-ink);border:1px solid var(--tile-line);box-shadow:none}
 .tile .tag{color:var(--tile-muted);opacity:1}
-.tile .arrow{background:transparent;color:var(--tile-muted);opacity:.88}
-.tile .art{opacity:.18}
+.tile .arrow{background:transparent;color:var(--tile-muted);opacity:.9}
+.tile .art{opacity:.29}
 .tile:not(.hero) .art *[stroke]:not([stroke="none"]){stroke:var(--tile-art)}
 .tile:not(.hero) .art *[fill]:not([fill="none"]){fill:var(--tile-art)}
 .tile:hover{filter:brightness(1.025);border-color:var(--tile-art)}
-.hero{background:var(--hero-bg);color:var(--hero-ink)}
+.hero{background:var(--hero-bg);color:var(--hero-ink);--tile-art:#a3cfdf;--tile-line:#24465b}
 .hero .tag,.hero .arrow{color:var(--hero-ink)}
-.hero .art{opacity:.3}
-.hero:after{background:linear-gradient(90deg,#294b60 5%,#294b6080 55%,transparent)}
+.hero .art{opacity:.25}
+.hero:after{background:linear-gradient(90deg,#24465b 5%,#24465b80 55%,transparent)}
 .hero strong span{color:var(--hero-accent)}
-.hero .sub{color:#e3edf1}
-.about,.services,.benefits,.values{background:var(--surface-neutral)}
-.audience{background:var(--surface-blue)}
-.benefits{background:var(--surface-mid)}
-.profile{background:#f1f4f4;color:#263f50}
-.profile .tag,.profile .arrow{color:#526c7b}
-.profile:after{background:linear-gradient(transparent,#f1f4f4 85%)}
-.contact{background:var(--contact-bg);color:var(--tile-ink)}
+.hero .sub{color:#e0e9eb}
+.about{background:#fcfaf5;--tile-art:#918774;--tile-line:#ded9ce}
+.profile{background:#f4f1e9;color:#353a35;--tile-muted:#5d6359;--tile-line:#ded9ce}
+.profile .tag,.profile .arrow,.profile .sub{color:#5d6359}
+.profile:after{background:linear-gradient(transparent,#f4f1e9 85%)}
+.audience{background:#dce7d8;--tile-ink:#304636;--tile-muted:#48604c;--tile-art:#587d59;--tile-line:#c4d5bf}
+.services{background:#faf7ef;--tile-ink:#403c32;--tile-muted:#68604f;--tile-art:#a78c50;--tile-line:#ded5c2}
+.benefits{background:#ebd2c3;--tile-ink:#513729;--tile-muted:#6e4938;--tile-art:#a66950;--tile-line:#d9b9a5}
+.values{background:#e4e2db;--tile-ink:#3a403d;--tile-muted:#555e54;--tile-art:#737e70;--tile-line:#cfcdc4}
+.contact{background:#46634d;color:#f6f7ef;--tile-muted:#e0e9db;--tile-art:#a8c9a6;--tile-line:#46634d}
 .profile .arrow,.contact .arrow{background:transparent}
-dialog{background:#fafbfb;--panel-ink:#263e50;--panel-muted:#536a79;--panel-accent:#356d86;--panel-rule:#e0e7ea;color:var(--panel-ink);border-color:#d3dfe4}
-.action,.pick button[aria-pressed=true]{background:#3b6c83;border-color:#3b6c83}.action:hover{background:#2d5366}
-.response{background:#eef3f5}
-html[data-theme=dark] dialog{background:#29363e;--panel-ink:#e8eef1;--panel-muted:#bfced5;--panel-accent:#9bcfdf;--panel-rule:#44545d;color:var(--panel-ink);border-color:#50616b}
-html[data-theme=dark] .response{background:#354750}
-html[data-theme=dark] .pick button:not([aria-pressed=true]){color:var(--panel-ink);border-color:#718591}
-html[data-theme=dark] .close{color:#b6cad3}
-html[data-theme=dark] .close:hover{background:#3b4c57;color:#f4f7f8}
-html[data-theme=dark] .bio img{background:#e9eff0}
-@media(max-width:620px) and (orientation:portrait){.profile:after{background:linear-gradient(90deg,#f1f4f4 14%,#f1f4f4a0 55%,transparent)}}
+html[data-theme=dark] .about{background:#353630;--tile-art:#c4bba6;--tile-line:#55554b}
+html[data-theme=dark] .audience{background:#364d3b;--tile-ink:#eef5e9;--tile-muted:#cfdfcb;--tile-art:#a9c5a6;--tile-line:#4f6954}
+html[data-theme=dark] .services{background:#464133;--tile-ink:#f5eedc;--tile-muted:#e0d4b6;--tile-art:#d0b97d;--tile-line:#60563e}
+html[data-theme=dark] .benefits{background:#63483d;--tile-ink:#fff0e7;--tile-muted:#f0d2c2;--tile-art:#dbb49e;--tile-line:#805d4b}
+html[data-theme=dark] .values{background:#3b403c;--tile-ink:#eaf0e7;--tile-muted:#c7d1c4;--tile-art:#a6b3a1;--tile-line:#535b50}
+html[data-theme=dark] .contact{background:#496850;--tile-muted:#ecf0e5;--tile-line:#607e62}
+dialog{background:#fbfaf6;--panel-ink:#303b37;--panel-muted:#59655b;--panel-accent:#326a86;--panel-rule:#e1dfd6;color:var(--panel-ink);border-color:#d8d5ca}
+.action,.pick button[aria-pressed=true]{background:#315f79;border-color:#315f79}.action:hover{background:#24475e}
+.response{background:#edf1e8}
+html[data-theme=dark] dialog{background:#303630;--panel-ink:#eef0e8;--panel-muted:#c8d0c4;--panel-accent:#a8d4e6;--panel-rule:#4e574d;color:var(--panel-ink);border-color:#596258}
+html[data-theme=dark] .response{background:#3c4b3d}
+html[data-theme=dark] .pick button:not([aria-pressed=true]){color:var(--panel-ink);border-color:#788a79}
+html[data-theme=dark] .close{color:#c4cfc1}
+html[data-theme=dark] .close:hover{background:#485449;color:#f4f7ef}
+html[data-theme=dark] .bio img{background:#f0eee5}
+@media(max-width:620px) and (orientation:portrait){.profile:after{background:linear-gradient(90deg,#f4f1e9 14%,#f4f1e9a0 55%,transparent)}}
 
 </style></head>
 <body><div class="app"><header><a class="logo" href="./" aria-label="GCG Consultoría, regresar a comparación"><img src="v3/assets/logo-gcg.jpeg" alt="GCG Consultoría"></a><div class="top-right"><span class="label">Soluciones fiscales y contables</span><a href="./">Comparar versiones</a><button id="theme" aria-label="Cambiar tema" type="button" style="background:transparent;color:inherit;border:1px solid var(--line);min-width:40px;min-height:40px;border-radius:6px">◐</button></div></header>
