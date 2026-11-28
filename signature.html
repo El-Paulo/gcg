@@ -412,6 +412,14 @@ dialog.tight-panel .panel-body .contact-info{margin:10px 0}
 dialog.tight-panel .panel-body .contact-info a{padding:9px 0}
 dialog.tight-panel .panel-body details{padding:3px 0}
 dialog.tight-panel .panel-body summary{min-height:30px;padding:5px 0}
+/* Reverse the backdrop timing together with the closing card. */
+dialog.returning::backdrop{
+  background:transparent;
+  -webkit-backdrop-filter:blur(0px);
+  backdrop-filter:blur(0px);
+  transition:background 850ms ease 900ms, -webkit-backdrop-filter 850ms ease 900ms, backdrop-filter 850ms ease 900ms;
+}
+@media(prefers-reduced-motion:reduce){dialog.returning::backdrop{transition:none}}
 </style></head>
 <body><div class="app"><header><a class="logo" href="./" aria-label="GCG Consultoría, regresar a comparación"><svg class="brand-mark" viewBox="0 0 470 302" role="img" aria-label="GCG Consultoría — Soluciones fiscales y contables"><defs><pattern id="brand-dots" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="4" cy="4" r="1.7" fill="var(--logo-dot)"/><circle cx="11" cy="11" r="1.2" fill="var(--logo-dot)"/></pattern></defs><g transform="translate(0,-15)" stroke-linejoin="round" stroke-width="2.4"><path d="M130 72L181 111 149 125Z M130 190L181 148 149 137Z" fill="var(--logo-cyan)" stroke="var(--logo-cyan)"/><path d="M143 131L219 104 236 132 219 159Z" fill="var(--logo-cyan)" stroke="var(--logo-cyan)"/><path d="M229 70L264 88 245 90Z M229 192L264 174 245 172Z" fill="var(--logo-mid)" stroke="var(--logo-mid)"/><path d="M224 101L244 95 268 132 244 169 224 162 243 132Z" fill="var(--logo-cyan)" stroke="var(--logo-line)"/><path d="M248 94L270 88 292 132 270 175 248 170 276 132Z" fill="var(--logo-mid)" stroke="var(--logo-line)"/><path class="brand-right-edge" d="M279 88L307 88 331 132 307 175 279 175 300 132Z" fill="var(--logo-deep)" stroke="var(--logo-outline)" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M143 131L219 104 236 132 219 159Z M224 101L244 95 268 132 244 169 224 162 243 132Z M248 94L270 88 292 132 270 175 248 170 276 132Z M279 88L307 88 331 132 307 175 279 175 300 132Z" fill="url(#brand-dots)" stroke="none"/><g fill="var(--logo-line)" stroke="none"><circle cx="334" cy="92" r="4.3"/><circle cx="344" cy="98" r="2.6"/><circle cx="333" cy="105" r="5.7"/></g></g><text x="235" y="232" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="800" letter-spacing="-1" fill="var(--logo-ink)" textLength="454" lengthAdjust="spacingAndGlyphs">GCG CONSULTORÍA</text><text x="235" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="var(--logo-ink)" textLength="395" lengthAdjust="spacingAndGlyphs">SOLUCIONES FISCALES Y CONTABLES</text></svg></a><div class="top-right"><span class="label">Soluciones fiscales y contables</span><a href="./">Comparar versiones</a><button id="theme" aria-label="Cambiar tema" type="button" style="background:transparent;color:inherit;border:1px solid var(--line);min-width:40px;min-height:40px;border-radius:6px">◐</button></div></header>
 <main class="grid" aria-label="Explorar GCG Consultoría">
@@ -563,8 +571,8 @@ async function openPanel(t){
   try{if(animate)await unfold(t,true,rect)}catch(e){motionFront?.remove();motionFront=null;d.classList.remove('revealing-panel')}finally{d.classList.remove('closing');phase='open';label.focus({preventScroll:true});}
 }
 async function closePanel(){
-  if(phase!=='open')return;phase='closing';d.classList.add('closing');
-  try{if(trigger&&!reduced())await unfold(trigger,false)}catch(e){motionFront?.remove();motionFront=null;d.classList.remove('revealing-panel')}finally{if(trigger)trigger.style.visibility='';d.close();d.classList.remove('closing');phase='idle';}
+  if(phase!=='open')return;phase='closing';d.classList.add('returning');
+  try{if(trigger&&!reduced())await unfold(trigger,false)}catch(e){motionFront?.remove();motionFront=null;d.classList.remove('revealing-panel')}finally{if(trigger)trigger.style.visibility='';d.close();d.classList.remove('closing','returning');phase='idle';}
 }
 document.querySelectorAll('[data-open]').forEach(t=>{t.setAttribute('aria-expanded','false');t.addEventListener('click',()=>{if(phase==='idle'){t.setAttribute('aria-expanded','true');openPanel(t)}})});
 close.addEventListener('click',closePanel);
