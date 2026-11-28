@@ -129,6 +129,44 @@ dialog .motion-front .tile{transition:none}
 @media(max-width:620px){.panel-head{padding:9px 22px;min-height:62px;gap:10px}.panel-head strong{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}.close svg{width:17px;height:17px}}
 @media(max-height:560px) and (orientation:landscape){.panel-head{min-height:54px;padding:5px 24px}}
 
+
+/* Signature / restrained brand palette, neutral surfaces and quiet graphics */
+:root{--bg:#e9eef0;--ink:#213e51;--muted:#536977;--line:#c7d2d8;--focus:#176b93;--surface-neutral:#f8fafb;--surface-blue:#e3ebef;--surface-mid:#e9eef1;--tile-ink:#263f50;--tile-muted:#526c7b;--tile-line:#cfdbe0;--tile-art:#426b80;--hero-bg:#294b60;--hero-ink:#f7fafb;--hero-accent:#c1e3ed;--contact-bg:#d2e6eb;color-scheme:light}
+html[data-theme=light]{--bg:#e9eef0;--ink:#213e51;--muted:#536977;--line:#c7d2d8;--focus:#176b93;color-scheme:light}
+html[data-theme=dark]{color-scheme:dark;--bg:#1b262e;--ink:#e2eaee;--muted:#aebec7;--line:#43545e;--focus:#a1d5e8;--surface-neutral:#2b3943;--surface-blue:#344650;--surface-mid:#303e47;--tile-ink:#e4edf1;--tile-muted:#b7c8d1;--tile-line:#465963;--tile-art:#9ebdc9;--hero-bg:#2f4b5a;--hero-ink:#f2f6f8;--hero-accent:#bcdee8;--contact-bg:#3c5663}
+body{background:var(--bg)}
+.tile{color:var(--tile-ink);border-color:var(--tile-line);box-shadow:none}
+.tile .tag{color:var(--tile-muted);opacity:1}
+.tile .arrow{background:transparent;color:var(--tile-muted);opacity:.88}
+.tile .art{opacity:.18}
+.tile:not(.hero) .art *[stroke]:not([stroke="none"]){stroke:var(--tile-art)}
+.tile:not(.hero) .art *[fill]:not([fill="none"]){fill:var(--tile-art)}
+.tile:hover{filter:brightness(1.025);border-color:var(--tile-art)}
+.hero{background:var(--hero-bg);color:var(--hero-ink)}
+.hero .tag,.hero .arrow{color:var(--hero-ink)}
+.hero .art{opacity:.3}
+.hero:after{background:linear-gradient(90deg,#294b60 5%,#294b6080 55%,transparent)}
+.hero strong span{color:var(--hero-accent)}
+.hero .sub{color:#e3edf1}
+.about,.services,.benefits,.values{background:var(--surface-neutral)}
+.audience{background:var(--surface-blue)}
+.benefits{background:var(--surface-mid)}
+.profile{background:#f1f4f4;color:#263f50}
+.profile .tag,.profile .arrow{color:#526c7b}
+.profile:after{background:linear-gradient(transparent,#f1f4f4 85%)}
+.contact{background:var(--contact-bg);color:var(--tile-ink)}
+.profile .arrow,.contact .arrow{background:transparent}
+dialog{background:#fafbfb;--panel-ink:#263e50;--panel-muted:#536a79;--panel-accent:#356d86;--panel-rule:#e0e7ea;color:var(--panel-ink);border-color:#d3dfe4}
+.action,.pick button[aria-pressed=true]{background:#3b6c83;border-color:#3b6c83}.action:hover{background:#2d5366}
+.response{background:#eef3f5}
+html[data-theme=dark] dialog{background:#29363e;--panel-ink:#e8eef1;--panel-muted:#bfced5;--panel-accent:#9bcfdf;--panel-rule:#44545d;color:var(--panel-ink);border-color:#50616b}
+html[data-theme=dark] .response{background:#354750}
+html[data-theme=dark] .pick button:not([aria-pressed=true]){color:var(--panel-ink);border-color:#718591}
+html[data-theme=dark] .close{color:#b6cad3}
+html[data-theme=dark] .close:hover{background:#3b4c57;color:#f4f7f8}
+html[data-theme=dark] .bio img{background:#e9eff0}
+@media(max-width:620px) and (orientation:portrait){.profile:after{background:linear-gradient(90deg,#f1f4f4 14%,#f1f4f4a0 55%,transparent)}}
+
 </style></head>
 <body><div class="app"><header><a class="logo" href="./" aria-label="GCG Consultoría, regresar a comparación"><img src="v3/assets/logo-gcg.jpeg" alt="GCG Consultoría"></a><div class="top-right"><span class="label">Soluciones fiscales y contables</span><a href="./">Comparar versiones</a><button id="theme" aria-label="Cambiar tema" type="button" style="background:transparent;color:inherit;border:1px solid var(--line);min-width:40px;min-height:40px;border-radius:6px">◐</button></div></header>
 <main class="grid" aria-label="Explorar GCG Consultoría">
@@ -226,5 +264,5 @@ d.addEventListener('cancel',e=>{e.preventDefault();closePanel()});
 d.addEventListener('close',()=>{if(trigger){trigger.style.visibility='';trigger.setAttribute('aria-expanded','false');trigger.focus()}b.replaceChildren();phase='idle'});
 d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}});
 
-function setTheme(v){document.documentElement.dataset.theme=v;theme.textContent=v==='light'?'◐':'☀';theme.setAttribute('aria-label',v==='light'?'Activar modo oscuro':'Activar modo claro')}let saved;try{saved=localStorage.getItem('gcg-mosaic-theme')}catch{}setTheme(saved==='light'?'light':'dark');theme.addEventListener('click',()=>{const v=document.documentElement.dataset.theme==='light'?'dark':'light';setTheme(v);try{localStorage.setItem('gcg-mosaic-theme',v)}catch{}});document.getElementById('year').textContent=new Date().getFullYear();
+function setTheme(v){document.documentElement.dataset.theme=v;theme.textContent=v==='light'?'◐':'☀';theme.setAttribute('aria-label',v==='light'?'Activar modo oscuro':'Activar modo claro')}let saved;try{saved=localStorage.getItem('gcg-mosaic-theme')}catch{}setTheme(saved==='dark'?'dark':'light');theme.addEventListener('click',()=>{const v=document.documentElement.dataset.theme==='light'?'dark':'light';setTheme(v);try{localStorage.setItem('gcg-mosaic-theme',v)}catch{}});document.getElementById('year').textContent=new Date().getFullYear();
 </script></body></html>
