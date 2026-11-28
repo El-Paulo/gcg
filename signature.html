@@ -118,6 +118,17 @@ dialog[open]{border-radius:20px}
 /* The motion clone inherits the revised tile styling without adding its own transitions. */
 dialog .motion-front .tile{transition:none}
 
+
+/* Section-first hierarchy: the dismiss control is tertiary. */
+.panel-head{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:16px;padding:15px clamp(24px,4vw,52px);min-height:72px;background:transparent;border-bottom:1px solid var(--panel-rule)}
+.panel-head strong{font-size:clamp(1.3rem,2.1vw,1.85rem);font-weight:680;letter-spacing:-.025em;line-height:1.2;color:var(--panel-ink);text-transform:none;outline:none}
+.close{background:transparent;color:#597482;justify-self:end;width:44px;height:44px;border:0;border-radius:50%;box-shadow:none}
+.close svg{width:18px;height:18px;stroke-width:1.65}
+.close:hover{background:#e8eff0;color:#163247}
+.close:focus-visible{outline:2px solid #08759a;outline-offset:1px}
+@media(max-width:620px){.panel-head{padding:9px 22px;min-height:62px;gap:10px}.panel-head strong{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}.close svg{width:17px;height:17px}}
+@media(max-height:560px) and (orientation:landscape){.panel-head{min-height:54px;padding:5px 24px}}
+
 </style></head>
 <body><div class="app"><header><a class="logo" href="./" aria-label="GCG Consultoría, regresar a comparación"><img src="v3/assets/logo-gcg.jpeg" alt="GCG Consultoría"></a><div class="top-right"><span class="label">Soluciones fiscales y contables</span><a href="./">Comparar versiones</a><button id="theme" aria-label="Cambiar tema" type="button" style="background:transparent;color:inherit;border:1px solid var(--line);min-width:40px;min-height:40px;border-radius:6px">◐</button></div></header>
 <main class="grid" aria-label="Explorar GCG Consultoría">
@@ -130,7 +141,7 @@ dialog .motion-front .tile{transition:none}
 <button class="tile values" data-open="valores" aria-haspopup="dialog"><svg class="art" viewBox="0 0 260 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#8cd6f0" fill="none" opacity=".5"><path d="M145 0L255 65 145 130 35 65ZM145 45L255 110 145 175 35 110ZM145 0V175M255 65V110M35 65V110"/></g></svg><span class="tag">06 / Filosofía</span><strong>Nuestros pilares</strong><span class="arrow" aria-hidden="true">↗</span></button>
 <button class="tile contact" data-open="contacto" aria-haspopup="dialog"><svg class="art" viewBox="0 0 260 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M155 8L280 90 155 172 190 90Z" fill="#1299b6" opacity=".4"/><path d="M195 8L320 90 195 172 230 90Z" fill="none" stroke="#167c96" opacity=".55"/></svg><span class="tag">07 / Hablemos</span><strong>Contáctenos</strong><span class="arrow" aria-hidden="true">↗</span></button>
 </main><footer><span>© <span id="year">2026</span> GCG Consultoría</span><span class="foot-hint">Selecciona una sección para explorarla</span><a class="footer-link" href="./?design=signature#comentarios">Comentar Signature ↗</a></footer></div>
-<dialog id="detail" aria-labelledby="dialog-label"><div class="panel-head"><strong id="dialog-label">GCG Consultoría</strong><button class="close" id="close" type="button" aria-label="Cerrar sección y volver al mosaico" title="Volver al mosaico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="panel-body" id="body"></div></dialog>
+<dialog id="detail" aria-labelledby="dialog-label"><div class="panel-head"><strong id="dialog-label" tabindex="-1" autofocus>GCG Consultoría</strong><button class="close" id="close" type="button" aria-label="Cerrar sección y volver al mosaico" title="Volver al mosaico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="panel-body" id="body"></div></dialog>
 <template id="inicio"><h2>El lado humano de tus finanzas.</h2><p class="intro">Detrás de cada número hay una persona, una familia y un proyecto. Transformamos la complejidad contable y fiscal en claridad estratégica.</p><p>Queremos que entiendas tus números y recuperes tiempo para dedicarlo a lo que realmente importa.</p><a class="action" href="https://wa.me/526121674579?text=Hola%20Gerardo%2C%20me%20gustar%C3%ADa%20hablar%20de%20mis%20finanzas.">Hablemos de tus finanzas ↗</a></template>
 <template id="nosotros"><h2>Contabilidad que te ayuda a decidir.</h2><p class="intro">En GCG Consultoría entendemos que detrás de cada RFC hay un proyecto de vida, una familia y un sueño empresarial.</p><p>Brindamos a personas físicas y MiPymes la claridad necesaria para navegar el mundo fiscal con confianza. No solo presentamos declaraciones: también diseñamos estrategias que protegen tu patrimonio y optimizan tus recursos.</p><p>Nos ocupamos de la complejidad para que tú puedas concentrarte en crecer.</p></template>
 <template id="gerardo"><div class="bio"><div><h2>Gerardo Ceja García</h2><p class="intro">Licenciado en Contaduría y Finanzas Públicas.</p><p>Cédula Profesional Federal 14306735.</p><p>Asesoría humana, precisión técnica y visión de negocio.</p><a class="action" href="https://wa.me/526121674579">Hablar con Gerardo ↗</a></div><img src="v3/assets/gerardo-ceja-clean.png" alt="Gerardo Ceja García"></div></template>
@@ -203,7 +214,7 @@ async function openPanel(t){
   const animate=!reduced();
   if(animate)d.classList.add('closing');
   d.showModal();b.scrollTop=0;t.style.visibility='hidden';
-  try{if(animate)await unfold(t,true,rect)}catch(e){motionFront?.remove();motionFront=null}finally{d.classList.remove('closing');phase='open';close.focus();}
+  try{if(animate)await unfold(t,true,rect)}catch(e){motionFront?.remove();motionFront=null}finally{d.classList.remove('closing');phase='open';label.focus({preventScroll:true});}
 }
 async function closePanel(){
   if(phase!=='open')return;phase='closing';d.classList.add('closing');
