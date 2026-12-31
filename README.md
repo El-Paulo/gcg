@@ -27,3 +27,7 @@ El formulario de la landing envía los comentarios a `paulo@oncotech.com.mx` med
 7. Haz tú mismo un envío de prueba del formulario para completar, si aparece, la confirmación inicial de FormSubmit.
 
 No es necesario un backend para navegar las propuestas. El único servicio externo usado por la landing es FormSubmit para entregar los comentarios por correo.
+
+### Prisma · revisión de «¿Te ha pasado?»
+
+Al pulsar el cubo se abría de inmediato una ficha que tapaba parte del despliegue. El primer clic o toque debe mostrar las seis caras completas. Solo al elegir una cara se abre su ficha. Comprobar también que las flechas del teclado permitan recorrer las caras sin abrirlas.

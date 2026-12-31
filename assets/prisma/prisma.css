@@ -1025,3 +1025,11 @@ body:has(#resume-chat:not([hidden])) #mobile-preview{margin-right:150px}
  .page.receipt dl{gap:0;margin:0}
  .page.receipt .source{min-height:38px}
 }
+
+/* Al desplegar, solo se muestran el título, el cierre y las seis caras. */
+.unfold[data-mode=caras] .sheet{
+ inset:8px 0 auto;margin:auto;width:min(94vw,720px);height:50px;
+ background:none;border:none;box-shadow:none;color:white;transform:none
+}
+.unfold[data-mode=caras] .bar{background:none;border:none;padding:0 8px;height:100%}
+.unfold[data-mode=caras] :is(.body,.reader-foot){display:none}

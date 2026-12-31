@@ -292,7 +292,13 @@ function displayPanel(key){
    $('.source').href='https://www.diputados.gob.mx/LeyesBiblio/pdf/'+example[2]+'.pdf';
    $('.source').textContent='Consultar '+example[3]+' · PDF'
  });
- if(key==='situaciones')return useCube('casos',0);
+ if(key==='situaciones'){
+   mode=d.dataset.mode='caras';
+   chosen=0;
+   faces.forEach(face=>face.setAttribute('aria-pressed','false'));
+   b.replaceChildren();
+   return
+ }
  setupBook()
 }
 
@@ -471,7 +477,7 @@ faces.forEach((face,i)=>{
    if(!dir)return;
    e.preventDefault();
    const pos=(i+dir+faces.length)%faces.length;
-   faces[pos].focus({preventScroll:true});chooseFace(pos)
+   faces[pos].focus({preventScroll:true})
  }
 });
 function measureNet(){
@@ -480,6 +486,13 @@ function measureNet(){
  const pad=Math.max(8,Math.min(w,h)*.024),gap=Math.max(10,Math.min(w,h)*.03);
  initialSize=rect.width;
  position={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+ if(mode==='caras'){
+   foldSize=Math.floor(Math.min(234,(w-2*pad)/(vertical?3:4),(h-2*pad-52)/(vertical?4:3)));
+   position.endX=(w-(vertical?0:foldSize))/2;
+   position.endY=(h+52-(vertical?foldSize:0))/2;
+   net.style.setProperty('--edge',foldSize+'px');
+   return
+ }
  const lab=mode!=='casos'&&(vertical||h<530||w<880);
  d.classList.toggle('lab',lab);net.hidden=lab;
  const place=(x,y,width,height)=>Object.assign(sheet.style,{left:Math.round(x)+'px',top:Math.round(y)+'px',width:Math.round(width)+'px',height:Math.round(height)+'px'});
@@ -581,7 +594,7 @@ function tick(now){
  if(progress!==goal){raf=requestAnimationFrame(tick);return}
  raf=0;
  if(goal){
-   exit.focus({preventScroll:true});
+   (unfold&&mode==='caras'?faces[0]:exit).focus({preventScroll:true});
  }else{
    trigger.style.visibility='';trigger.classList.remove('unfolding');
    d.close();trigger.focus({preventScroll:true});
