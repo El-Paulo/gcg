@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="robots" content="noindex,nofollow">
+ <title>GCG Consultoría · Impuestos y contabilidad</title>
+ <meta name="description" content="Asesoría fiscal y contable con Gerardo Ceja García para personas, emprendedores y pequeñas empresas. Entiende tus impuestos y toma decisiones con claridad.">
+ <meta property="og:locale" content="es_MX">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="GCG Consultoría · Impuestos y contabilidad">
+ <meta property="og:description" content="El lado humano de tus finanzas. Asesoría fiscal y contable para personas y pequeñas empresas.">
+ <link rel="icon" type="image/svg+xml" href="assets/prisma/gcg.svg">
+ <script>
+// Resuelve el tema antes del primer dibujo, incluso si el navegador bloquea el almacenamiento.
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+const themeKey='gcg.prisma.theme';
+let choice='dark';
+try{
+ const saved=localStorage.getItem(themeKey);
+ if(['light','dark','system'].includes(saved))choice=saved;
+}catch{}
+function applyTheme(){
+ document.documentElement.dataset.theme=choice==='system'?(systemTheme.matches?'dark':'light'):choice
+}
+applyTheme();
+systemTheme.addEventListener('change',applyTheme);
+</script>
+ <link rel="stylesheet" href="assets/prisma/prisma.css">
+ <script src="assets/prisma/vidrio.js" defer></script>
+ <script src="assets/prisma/prisma.js" defer></script>
+</head>
+<body>
+<!-- Iconos de interfaz de Lucide. Licencias en assets/prisma/lucide-LICENSE.txt. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="crystal-leaf" x2="0.75" y2="0.55">
+   <stop stop-color="#75bdf7" stop-opacity=".15"/><stop offset=".45" stop-color="#b3eaff" stop-opacity=".4"/>
+   <stop offset=".73" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#ffcb76" stop-opacity=".18"/>
+  </linearGradient>
+  <linearGradient id="gilt"><stop stop-color="#a0dcff"/><stop offset=".45" stop-color="#fffef3"/><stop offset="1" stop-color="#f2b961"/></linearGradient>
+  <radialGradient id="floor-light"><stop stop-color="#78baff" stop-opacity=".95"/><stop offset="1" stop-color="#347dff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="beam"><stop stop-color="#d2f9ff" stop-opacity="0"/><stop offset="1" stop-color="#f6faff"/></linearGradient>
+  <radialGradient id="warm"><stop stop-color="#fff"/><stop offset=".24" stop-color="#ffdf98" stop-opacity=".93"/><stop offset="1" stop-color="#ffba50" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cool"><stop stop-color="#fff"/><stop offset=".24" stop-color="#afffff" stop-opacity=".98"/><stop offset="1" stop-color="#50daff" stop-opacity="0"/></radialGradient>
+ </defs>
+</svg>
+<div class="shell">
+ <header>
+  <svg class="brand-mark" viewBox="115 36 250 160" aria-hidden="true"><defs><pattern id="brand-dots" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="4" cy="4" r="1.7" fill="var(--logo-dot)"/><circle cx="11" cy="11" r="1.2" fill="var(--logo-dot)"/></pattern></defs><g transform="translate(0,-15)" stroke-linejoin="round" stroke-width="2.4"><path d="M130 72L181 111 149 125Z M130 190L181 148 149 137Z" fill="var(--logo-cyan)" stroke="var(--logo-cyan)"/><path d="M143 131L219 104 236 132 219 159Z" fill="var(--logo-cyan)" stroke="var(--logo-cyan)"/><path d="M229 70L264 88 245 90Z M229 192L264 174 245 172Z" fill="var(--logo-mid)" stroke="var(--logo-mid)"/><path d="M224 101L244 95 268 132 244 169 224 162 243 132Z" fill="var(--logo-cyan)" stroke="var(--logo-line)"/><path d="M248 94L270 88 292 132 270 175 248 170 276 132Z" fill="var(--logo-mid)" stroke="var(--logo-line)"/><path class="brand-right-edge" d="M279 88L307 88 331 132 307 175 279 175 300 132Z" fill="var(--logo-deep)" stroke="var(--logo-outline)" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M143 131L219 104 236 132 219 159Z M224 101L244 95 268 132 244 169 224 162 243 132Z M248 94L270 88 292 132 270 175 248 170 276 132Z M279 88L307 88 331 132 307 175 279 175 300 132Z" fill="url(#brand-dots)" stroke="none"/><g fill="var(--logo-line)" stroke="none"><circle cx="334" cy="92" r="4.3"/><circle cx="344" cy="98" r="2.6"/><circle cx="333" cy="105" r="5.7"/></g></g></svg>
+  <h1><b>GCG</b> Consultoría</h1>
+  <nav aria-label="Preferencias y contacto">
+   <button id="theme" aria-label="Apariencia y movimiento" title="Apariencia y movimiento" aria-controls="preferences" aria-expanded="false"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg><span>Apariencia</span></button>
+   <div id="preferences" hidden>
+    <fieldset>
+     <legend>Tema</legend>
+     <div class="modes">
+      <label><input type="radio" name="appearance" value="system"><span>Sistema</span></label>
+      <label><input type="radio" name="appearance" value="light"><span>Claro</span></label>
+      <label><input type="radio" name="appearance" value="dark" checked><span>Oscuro</span></label>
+     </div>
+    </fieldset>
+    <label class="pause-option"><span id="pause-label">Pausar animaciones</span><input type="checkbox" id="pause"></label>
+   </div>
+   <button type="button" id="help" aria-haspopup="dialog" aria-controls="chat">¿Tienes dudas? <svg id="message-icon" class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></button>
+  </nav>
+ </header>
+ <main aria-label="Explorar GCG">
+  <button class="tile inicio" data-open="inicio" aria-haspopup="dialog">
+   <span class="art" aria-hidden="true"></span>
+   <span class="copy"><strong>Impuestos y contabilidad<br>para personas y<br>pequeñas empresas</strong><span class="sub">El lado humano de tus finanzas.</span></span>
+  </button>
+  <button class="tile servicios" data-open="servicios" aria-haspopup="dialog">
+   <span class="art" aria-hidden="true"><svg class="scene" viewBox="0 0 386 386" aria-hidden="true" focusable="false">
+    <image href="assets/prisma/servicios.webp" width="386" height="386"/>
+    <path class="edge" d="M85 282V104L222 115V307L82 288"/><circle class="light" cx="84" cy="99" r="24"/><path class="detail" d="M111 195 L144 231 L204 154" fill="none" pathLength="1"/><circle class="point" cx="300" cy="90" r="19"/>
+   </svg></span>
+   <span class="copy"><strong>Servicios</strong><span class="sub">Contabilidad y SAT</span></span>
+  </button>
+  <button class="tile gerardo" data-open="gerardo" aria-haspopup="dialog">
+   <span class="art" aria-hidden="true"><img src="assets/prisma/gerardo.webp" width="800" height="1200" alt=""></span>
+   <span class="copy"><strong>Gerardo<br>Ceja García</strong><span class="sub">Tu asesor</span></span>
+  </button>
+  <button class="tile metodo" data-open="metodo" aria-haspopup="dialog">
+   <span class="art" aria-hidden="true"></span>
+   <span class="copy"><strong>Así trabajamos</strong></span>
+  </button>
+  <button class="tile situaciones" data-open="situaciones" aria-haspopup="dialog">
+   <span class="art" aria-hidden="true"><span class="object"></span></span>
+   <span class="copy"><strong>¿Te ha pasado?</strong></span>
+  </button>
+  <button class="tile estrategia" data-open="estrategia" aria-haspopup="dialog">
+   <span class="art" aria-hidden="true"><svg class="scene" viewBox="0 0 386 386" aria-hidden="true" focusable="false">
+    <defs>
+     <clipPath id="car-body"><path d="M28 232L32 215 29 201 33 191 44 184Q57 173 109 165L159 135Q181 123 224 123Q275 122 300 132L326 137 324 145 347 165 354 168 355 184 360 198 357 220 350 225Q336 255 305 247L292 235 166 244Q130 275 101 248L56 246Z"/></clipPath>
+    </defs>
+    <ellipse cx="189" cy="260" rx="190" ry="29" fill="url(#floor-light)"/>
+    <g clip-path="url(#car-body)"><image href="assets/prisma/auto.webp" width="386" height="386"/></g>
+    <g transform="translate(0 402) scale(1 -.58)" opacity=".15" clip-path="url(#car-body)"><image href="assets/prisma/auto.webp" width="386" height="386"/></g>
+    <path class="beam" fill="url(#beam)" d="M3 189L90 195 77 201 3 220Z"/>
+    <path class="edge" d="M30 200L98 194 116 184 196 177 342 163"/>
+    <path class="edge" d="M108 165Q164 126 204 125Q263 119 311 136"/>
+    <circle class="light ice" cx="88" cy="198" r="28"/><circle class="detail" cx="250" cy="170" r="18"/>
+   </svg></span>
+   <span class="copy"><strong>Estrategia fiscal</strong></span>
+  </button>
+  <button class="tile cuentas" data-open="cuentas" aria-haspopup="dialog">
+   <span class="art" aria-hidden="true"><svg class="scene" viewBox="0 0 386 386" aria-hidden="true" focusable="false">
+    <image href="assets/prisma/libro.webp" width="386" height="386"/>
+    <path class="leaf" fill="url(#crystal-leaf)" stroke="url(#gilt)" stroke-width="1.7"/>
+    <path class="edge" d="M23 201Q106 197 192 245C226 207 283 196 355 197"/>
+    <circle class="light" cx="315" cy="122" r="25"/><circle class="detail ice" cx="88" cy="198" r="26"/>
+   </svg></span>
+   <span class="copy"><strong>Cuentas claras</strong></span>
+  </button>
+  <button class="tile contacto" data-open="contacto" aria-haspopup="dialog">
+   <span class="art" aria-hidden="true"><svg class="scene" viewBox="0 0 386 386" aria-hidden="true" focusable="false">
+    <image href="assets/prisma/contacto.webp" width="386" height="386"/>
+    <path class="edge" d="M67 258L74 222Q45 218 43 187V132Q44 95 86 95H206Q245 95 244 148"/>
+    <path class="edge" d="M300 291L270 265H178Q140 260 142 231V185Q142 150 180 150H304Q343 151 341 202V224Q341 254 303 263Z"/>
+    <circle class="light ice" cx="74" cy="98" r="24"/><circle class="detail" cx="291" cy="253" r="38"/><circle class="point" cx="204" cy="210" r="24"/><circle class="point" cx="241" cy="210" r="24"/><circle class="point" cx="278" cy="210" r="24"/>
+   </svg></span>
+   <span class="copy"><strong>Hablemos</strong></span>
+  </button>
+ </main>
+ <footer>
+  <span class="copyright">© 2026 GCG Consultoría</span>
+  <button id="mobile-preview" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>Vista móvil</button>
+ </footer>
+</div>
+<dialog aria-labelledby="label">
+ <div class="front" inert aria-hidden="true"></div>
+ <div class="reverse" inert aria-hidden="true"></div>
+ <div class="net" role="group" aria-label="Situaciones y casos prácticos" hidden inert>
+  <span class="cube"><button class="face face-0" data-case="0" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>Correo del SAT</span></button><span class="fold left"><button class="face face-1" data-case="1" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg><span>Sin respuesta</span></button></span><span class="fold right"><button class="face face-2" data-case="2" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></svg><span>¿Se presentó?</span></button></span><span class="fold top"><button class="face face-3" data-case="3" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg><span>¿Cuánto pago?</span></button></span><span class="fold bottom"><button class="face face-4" data-case="4" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/></svg><span>Última hora</span></button></span><span class="fold extra"><span class="fold lid"><button class="face face-5" aria-label="Casos prácticos" data-case="5" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 11q9 4 18 0m-9 1v3"/></svg><span>Casos prácticos</span><i aria-hidden="true">Casos prácticos</i></button></span></span></span>
+ </div>
+ <div class="sheet" inert>
+  <div class="bar">
+   <span id="label"></span>
+   <button aria-label="Cerrar"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <div class="body"></div>
+  <div class="reader-foot" hidden>
+   <button type="button" id="previous" aria-label="Página anterior"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span>Anterior</span></button>
+   <span id="page-count" role="status" aria-live="polite" aria-atomic="true"></span>
+   <button type="button" id="next"><span>Siguiente</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+   <span class="end-slot"></span>
+  </div>
+ </div>
+</dialog>
+<dialog id="phone-view" aria-label="Vista móvil">
+ <div class="phone-toolbar"><span>Vista móvil · 390 × 844</span><button type="button" aria-label="Cerrar vista móvil">Volver al escritorio <span aria-hidden="true">×</span></button></div>
+ <div class="phone-box"></div>
+</dialog>
+<dialog id="chat" aria-labelledby="chat-title">
+ <div class="chat-box">
+  <header>
+   <span class="bot-avatar" aria-hidden="true"><img src="assets/prisma/gcg.svg" alt=""></span>
+   <div><h2 id="chat-title">GCG Consultoría</h2><span class="status">Asistente virtual · 24/7</span></div>
+   <button type="button" class="chat-min" aria-label="Minimizar chat" title="Minimizar"><span aria-hidden="true">−</span></button>
+   <button type="button" aria-label="Cerrar chat y borrar la conversación" title="Cerrar y borrar" class="chat-close">×</button>
+  </header>
+  <div class="chat-content">
+   <small>Demo local · Evita compartir datos fiscales o personales.</small>
+   <div class="thread" role="log" aria-label="Mensajes" aria-live="polite"></div>
+   <div class="questions">
+    <button data-topic="inicio">Voy empezando</button>
+    <button data-topic="sat">Me escribió el SAT</button>
+    <button data-topic="costo">¿Cuánto cuesta?</button>
+    <button data-topic="cita">Quiero una cita</button>
+   </div>
+   <button class="chat-back" hidden>Ver otras preguntas</button>
+  </div>
+  <a class="human" href="https://wa.me/526121674579" target="_blank" rel="noopener">Hablar con Gerardo por WhatsApp</a>
+  <form class="chat-form">
+   <input aria-label="Escribe tu pregunta" placeholder="Escribe tu pregunta…" maxlength="160" autocomplete="off" required>
+   <button aria-label="Enviar al asistente" type="submit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+  </form>
+ </div>
+</dialog>
+<button id="resume-chat" type="button" aria-label="Reabrir chat" hidden>Chat de GCG</button>
+<template id="inicio">
+ <section class="page welcome">
+  <div class="welcome-title">
+   <h2>Tú ocúpate de hacer crecer tu negocio.</h2>
+   <p class="accent-copy">Del SAT nos encargamos nosotros.</p>
+  </div>
+  <div>
+   <h3>¿En qué punto estás?</h3>
+   <div class="pick" role="group" aria-label="Tu situación">
+    <button data-aud="0" aria-pressed="true">Soy persona física</button>
+    <button data-aud="1" aria-pressed="false">Estoy emprendiendo</button>
+    <button data-aud="2" aria-pressed="false">Tengo una MiPyme</button>
+    <button data-aud="3" aria-pressed="false">Mi negocio crece</button>
+   </div>
+   <div class="response" aria-live="polite"><h3 id="aud-title"></h3><p id="aud-text"></p></div>
+  </div>
+ </section>
+ <button class="end-link" id="aud-link" data-chat="inicio">Consultar por chat</button>
+</template>
+<template id="servicios">
+ <section class="page offer services-list">
+  <div><h2>¿En qué te ayudamos?</h2></div>
+  <ol class="steps">
+   <li><b>Impuestos y trámites ante el SAT</b>Revisamos tus obligaciones, preparamos tus declaraciones y te explicamos cuánto y cuándo pagar.</li>
+   <li><b>Contabilidad para tu negocio</b>Ordenamos facturas, cobros y gastos. Revisamos contigo cuánto vendiste y cuánto te quedó.</li>
+   <li><b>Planeación fiscal</b>Antes de una compra o inversión, comparamos los pagos y las deducciones que podrían aplicar.</li>
+  </ol>
+ </section>
+ <button class="end-link" data-chat="servicios">Consultar un servicio</button>
+</template>
+<template id="ejemplos">
+ <section class="page choose-case">
+  <div><span class="eyebrow">Ejemplos ficticios</span><h2>¿Tú qué harías?</h2></div>
+  <div class="case-options">
+   <button data-mode="reto"><b>La tienda de Ana</b><span>Si vendió el doble, ¿ganó el doble?</span></button>
+   <button data-mode="luis"><b>La factura de Luis</b><span>¿Cuánto del depósito es por su trabajo?</span></button>
+   <button data-mode="simular"><b>El taller de Clara</b><span>Simula cuánto vale reducir un gasto.</span></button>
+  </div>
+ </section>
+</template>
+<template id="luis">
+ <section class="page quiz" data-forward="Ver la factura">
+  <div>
+   <span class="eyebrow">El depósito</span>
+   <h2>«No entiendo mi factura».</h2>
+   <p>Luis cobró $1,160 por una reparación. Su factura indica que el total incluye $160 de IVA.</p>
+  </div>
+  <div>
+   <h3>¿Qué importe corresponde a su trabajo antes del IVA?</h3>
+   <div class="pick" role="group" aria-label="Elige una cantidad">
+    <button data-answer="1160">$1,160</button><button data-answer="160">$160</button><button data-answer="1000">$1,000</button>
+   </div>
+   <p class="feedback" aria-live="polite"></p>
+  </div>
+ </section>
+ <section class="page offer receipt">
+  <div><span class="eyebrow">Factura de ejemplo</span><h2>¿Qué recibió Luis?</h2></div>
+  <div>
+   <dl><dt>Reparación</dt><dd>$1,000</dd><dt>IVA</dt><dd>$160</dd><dt>Depósito total</dt><dd>$1,160</dd></dl>
+   <p>El precio del trabajo son $1,000. Para calcular el IVA a pagar también se revisa qué IVA puede acreditar Luis.</p>
+   <a class="source" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf" target="_blank" rel="noopener">Ley del IVA, artículos 1 y 5 · PDF</a>
+  </div>
+ </section>
+ <button class="end-link" data-chat="general">Hablemos</button>
+</template>
+<template id="pruebas">
+ <section class="page calculator">
+  <div>
+   <span class="eyebrow">Simulador · Antes de impuestos</span>
+   <h2>¿Y si Clara gasta menos?</h2>
+   <label for="saving">Ahorro mensual <output id="savings" for="saving"></output></label>
+   <input id="saving" type="range" min="100" max="10000" value="1000" step="100">
+   <label for="margin">De cada $100 te quedan <output id="profit" for="margin"></output></label>
+   <input id="margin" type="range" min="5" max="80" value="20" step="5">
+  </div>
+  <div class="total" aria-live="polite" aria-atomic="true">
+   <div>Equivale a vender <strong id="sales-more"></strong> más al mes con ese margen.</div>
+   <p>En un año ahorrarías <b id="annual"></b> si mantienes ese ahorro.</p>
+  </div>
+ </section>
+ <section class="page quiz" data-forward="Ver las cuentas">
+  <div>
+   <span class="eyebrow">Ponte a prueba</span>
+   <h2>Ana vendió el doble. ¿Ganó el doble?</h2>
+   <p>En enero vendió $50,000 y gastó $30,000. En febrero vendió $100,000 y gastó $84,000.</p>
+  </div>
+  <div>
+   <h3>¿Cuánto le quedó en febrero antes de impuestos?</h3>
+   <div class="pick" role="group" aria-label="Elige una cantidad">
+    <button data-answer="40000">$40,000</button><button data-answer="20000">$20,000</button><button data-answer="16000">$16,000</button>
+   </div>
+   <p class="feedback" aria-live="polite"></p>
+  </div>
+ </section>
+ <section class="page compare">
+  <div><span class="eyebrow">Las cuentas de Ana</span><h2>¿Qué cambió?</h2>
+  </div>
+  <div class="finance-demo">
+   <div class="switcher" role="group" aria-label="Mes del ejemplo">
+    <button data-month="0" aria-pressed="true">Enero</button><button data-month="1" aria-pressed="false">Febrero</button>
+   </div>
+   <div class="bars" aria-live="polite" aria-atomic="true">
+    <div>Ventas <b></b><i></i></div><div>Gastos <b></b><i></i></div>
+    <div>Antes de impuestos <b></b><i></i></div><p class="reading"></p>
+   </div>
+  </div>
+ </section>
+
+ <button class="end-link" data-chat="ahorro">Hablemos</button>
+</template>
+<template id="gerardo">
+ <section class="page bio">
+  <div>
+   <h2>Gerardo Ceja García</h2>
+   <p class="intro">Licenciado en Contaduría y Finanzas Públicas.</p>
+   <p>¿Tienes una duda sobre una factura o sobre lo que pagaste este mes? Puedes empezar por ahí. Gerardo te ayuda a entender tus cifras y a decidir qué sigue.</p>
+   <p class="fine">Cédula profesional federal 14306735</p>
+  </div>
+  <img src="assets/prisma/gerardo.webp" width="800" height="1200" alt="Gerardo Ceja García">
+ </section>
+ <button class="end-link" data-chat="general">Consultar por chat</button>
+</template>
+<template id="metodo">
+ <section class="page translation" data-forward="En palabras claras">
+  <div>
+   <span class="eyebrow">En lenguaje contable</span>
+   <h2>¿Te han dicho algo así?</h2>
+  </div>
+  <blockquote>«Hay una discrepancia entre los CFDI emitidos y los depósitos del mes».</blockquote>
+  <p>Te explicamos qué pasó, qué revisar y cuándo hacerlo.</p>
+ </section>
+ <section class="page offer">
+  <div><span class="eyebrow">En palabras claras</span><h2>Una factura y un depósito no coinciden.</h2></div>
+  <ol class="steps" id="claro">
+   <li><b>Qué revisamos</b>Comparamos la factura con el pago.</li>
+   <li><b>Qué falta aclarar</b>¿Te pagaron en dos partes o el depósito era de otra factura?</li>
+   <li><b>Cuándo lo resolvemos</b>Lo vemos contigo antes de declarar.</li>
+  </ol>
+ </section>
+ <button class="end-link" data-chat="general">Hablemos</button>
+</template>
+<template id="estrategia">
+ <section class="page compare" data-forward="Ver condiciones">
+  <div>
+   <span class="eyebrow">Un auto para tu negocio</span>
+   <h2>¿Comprar o arrendar?</h2>
+   <p>Compara el dinero que sale de tu negocio en cada momento.</p>
+  </div>
+  <div class="finance-demo">
+   <div class="switcher" role="group" aria-label="Tiempo transcurrido">
+    <button data-term="0" aria-pressed="true">Al inicio</button>
+    <button data-term="12" aria-pressed="false">Al año</button>
+    <button data-term="36" aria-pressed="false">A 3 años</button>
+   </div>
+   <div class="bars" aria-live="polite" aria-atomic="true">
+    <div>Compra de contado <b></b><i></i></div><div>Arrendamiento <b></b><i></i></div><p class="reading"></p>
+   </div>
+  </div>
+ </section>
+ <section class="page offer" data-forward="¿Y los impuestos?">
+  <div><span class="eyebrow">Las condiciones del ejemplo</span><h2>El precio es solo una parte.</h2></div>
+  <div>
+   <p><b>Compra.</b> Pagas $360,000 y conservas el auto.</p>
+   <p><b>Arrendamiento.</b> Pagas $30,000 de inicio y 36 rentas de $9,500. Al final devuelves el auto.</p>
+   <p class="fine">Cifras en pesos mexicanos, sin impuestos, seguros, mantenimiento ni reventa.</p>
+  </div>
+ </section>
+ <section class="page offer">
+  <div><span class="eyebrow">Antes de firmar</span><h2>¿Y los impuestos?</h2></div>
+  <div><p>Comparamos cuánto efectivo necesitas conservar, qué uso tendrá el auto y qué dice cada contrato.</p>
+   <p>Después revisamos tu régimen fiscal para saber qué podrías deducir y cuándo.</p>
+  </div>
+ </section>
+ <button class="end-link" data-chat="general">Comparar mi caso</button>
+</template>
+<template id="cuentas">
+ <section class="page basics" data-forward="Conoce más">
+  <div>
+   <h2>Impuestos en palabras simples.</h2>
+   <div class="pick concepts" role="group" aria-label="Elige un concepto">
+    <button data-term-id="isr" aria-pressed="true">ISR</button>
+    <button data-term-id="iva" aria-pressed="false">IVA</button>
+    <button data-term-id="deduccion" aria-pressed="false">Deducción</button>
+    <button data-term-id="retencion" aria-pressed="false">Retención</button>
+   </div>
+  </div>
+  <div class="definition" aria-live="polite">
+   <span class="eyebrow"></span><h3></h3><p></p>
+  </div>
+ </section>
+ <section class="page offer example">
+  <div><span class="eyebrow"></span><h2></h2></div>
+  <div><p></p><a class="source" target="_blank" rel="noopener"></a></div>
+ </section>
+ <button class="end-link" data-chat="general">Hablemos</button>
+</template>
+<template id="situaciones">
+ <section class="page situation">
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="case-copy"><span class="eyebrow"></span><h2></h2><p></p></div>
+ </section>
+ <section class="page situation solution">
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="case-copy"><span class="eyebrow"></span><h2></h2><p></p></div>
+ </section>
+ <button class="end-link" data-chat="caso">Hablemos</button>
+</template>
+<template id="contacto">
+ <section class="page channels"><div><h2>Hablemos de tu caso.</h2>
+ <p>Cuéntanos qué está pasando en tu negocio o qué te gustaría entender de tus impuestos.</p></div>
+
+ <div><div class="contact-info">
+  <a href="tel:+526121674579"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span><small>Teléfono</small>612 167 45 79</span></a>
+  <a href="mailto:cejagarcía20@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span><small>Correo electrónico</small>cejagarcía20@gmail.com</span></a>
+ </div>
+ <p class="payment-note">Aceptamos pagos en efectivo, tarjeta de crédito o débito y transferencias.</p>
+</div></section>
+ <button class="end-link" data-chat="general">Abrir el chat</button>
+</template>
+</body>
+</html>

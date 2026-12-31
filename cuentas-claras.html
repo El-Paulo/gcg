@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="robots" content="noindex,nofollow">
+ <title>Cuentas claras · GCG Consultoría</title>
+ <link rel="icon" type="image/svg+xml" href="assets/prisma/gcg.svg">
+  <script>
+// Resuelve el tema antes del primer dibujo, incluso si el navegador bloquea el almacenamiento.
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+const themeKey='gcg.prisma.theme';
+let choice='dark';
+try{
+ const saved=localStorage.getItem(themeKey);
+ if(['light','dark','system'].includes(saved))choice=saved;
+}catch{}
+function applyTheme(){
+ document.documentElement.dataset.theme=choice==='system'?(systemTheme.matches?'dark':'light'):choice
+}
+applyTheme();
+systemTheme.addEventListener('change',applyTheme);
+</script>
+ <link rel="stylesheet" href="assets/prisma/prisma.css">
+ <style>
+  body{max-width:1080px;padding:0 max(5vw,16px) 60px;margin:auto}
+  header{min-height:82px}
+  header a{min-height:44px;display:inline-flex;align-items:center;color:var(--link);font-size:15px;font-weight:600}
+  main{display:block}
+  .lesson{margin:10px 0 24px;background:#0f1b29;padding:clamp(18px,4.5vw,54px)}
+  .lesson img{width:32%;position:static}
+  .lesson h1{display:block;border:0;color:#fff;padding:0;margin:.28em 0 0;font-size:clamp(32px,5.2vw,64px);font-weight:600;line-height:1.05;letter-spacing:-.045em;text-wrap:balance}
+  .lesson a{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+  .guide{display:grid;grid-template-columns:1fr 3fr;gap:24px;align-items:start}
+  .guide nav{display:grid;gap:6px;position:sticky;top:20px;justify-content:stretch}
+  nav a{color:var(--ink);background:none;justify-content:start;border-radius:12px;padding:12px 14px}
+  nav a[aria-current]{background:var(--accent);color:var(--on-accent)}
+  article{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:clamp(18px,3vw,36px);margin:0 0 20px;scroll-margin-top:24px}
+  article h2{margin:.32em 0 .6em;font-size:clamp(25px,3.2vw,38px);text-wrap:pretty}
+  article p{font-size:clamp(16px,1.8vw,19px);line-height:1.55;margin:.7em 0}
+  article .example{background:var(--bar);padding:15px 17px;border-radius:13px}
+  .source{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+  .back{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:600}
+  @media(max-width:680px){
+   .lesson{display:flex;min-height:0}.lesson .eyebrow{max-width:100%}.lesson img{display:none}
+   .guide{display:block}.guide nav{position:static;display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}
+   nav a{font-size:14px;padding:8px 12px;border:1px solid var(--line)}
+   article{scroll-margin-top:10px}
+  }
+ </style>
+</head>
+<body>
+<header>
+ <a href="prisma.html" aria-label="GCG Consultoría, volver al inicio"><svg class="brand-mark" viewBox="0 0 470 302" role="img" aria-label="GCG Consultoría — Soluciones fiscales y contables"><defs><pattern id="brand-dots" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="4" cy="4" r="1.7" fill="var(--logo-dot)"/><circle cx="11" cy="11" r="1.2" fill="var(--logo-dot)"/></pattern></defs><g transform="translate(0,-15)" stroke-linejoin="round" stroke-width="2.4"><path d="M130 72L181 111 149 125Z M130 190L181 148 149 137Z" fill="var(--logo-cyan)" stroke="var(--logo-cyan)"/><path d="M143 131L219 104 236 132 219 159Z" fill="var(--logo-cyan)" stroke="var(--logo-cyan)"/><path d="M229 70L264 88 245 90Z M229 192L264 174 245 172Z" fill="var(--logo-mid)" stroke="var(--logo-mid)"/><path d="M224 101L244 95 268 132 244 169 224 162 243 132Z" fill="var(--logo-cyan)" stroke="var(--logo-line)"/><path d="M248 94L270 88 292 132 270 175 248 170 276 132Z" fill="var(--logo-mid)" stroke="var(--logo-line)"/><path class="brand-right-edge" d="M279 88L307 88 331 132 307 175 279 175 300 132Z" fill="var(--logo-deep)" stroke="var(--logo-outline)" stroke-width="1.1" vector-effect="non-scaling-stroke"/><path d="M143 131L219 104 236 132 219 159Z M224 101L244 95 268 132 244 169 224 162 243 132Z M248 94L270 88 292 132 270 175 248 170 276 132Z M279 88L307 88 331 132 307 175 279 175 300 132Z" fill="url(#brand-dots)" stroke="none"/><g fill="var(--logo-line)" stroke="none"><circle cx="334" cy="92" r="4.3"/><circle cx="344" cy="98" r="2.6"/><circle cx="333" cy="105" r="5.7"/></g></g><text x="235" y="232" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="800" letter-spacing="-1" fill="var(--logo-ink)" textLength="454" lengthAdjust="spacingAndGlyphs">GCG CONSULTORÍA</text><text x="235" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="var(--logo-ink)" textLength="395" lengthAdjust="spacingAndGlyphs">SOLUCIONES FISCALES Y CONTABLES</text></svg></a>
+ <a href="prisma.html">Volver a GCG</a>
+</header>
+<main>
+ <div class="lesson">
+  <div>
+   <span class="eyebrow">Cuentas claras</span>
+   <h1>Entiende lo que dice tu factura.</h1>
+   <a href="prisma.html#chat">Consultar por chat</a>
+  </div>
+  <img src="assets/prisma/libro.webp" width="720" height="720" alt="">
+ </div>
+ <div class="guide">
+  <nav aria-label="Conceptos">
+   <a href="#isr">ISR</a><a href="#iva">IVA</a><a href="#deduccion">Deducción</a><a href="#retencion">Retención</a>
+  </nav>
+  <div>
+   <article id="isr">
+    <span class="eyebrow">01 · Impuesto sobre la renta</span>
+    <h2>¿Por qué cambia lo que pago de ISR?</h2>
+    <p>El ISR es un impuesto sobre los ingresos. El cálculo depende, entre otras cosas, de la actividad que realizas y del régimen en que tributas.</p>
+    <p class="example"><b>Imagina dos meses con ventas parecidas.</b> Para entender la diferencia en el pago, pide que te muestren los ingresos considerados, las deducciones que aplicaron y si ya te retuvieron parte del impuesto.</p>
+    <a class="source" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf">Consultar la Ley del ISR · PDF</a>
+   </article>
+   <article id="iva">
+    <span class="eyebrow">02 · Impuesto al valor agregado</span>
+    <h2>¿Todo lo que me depositan es ingreso del negocio?</h2>
+    <p>Cuando tu operación lleva IVA, la factura indica por separado el precio y el impuesto que cobras al cliente. Conviene distinguirlos antes de decidir cuánto puedes gastar.</p>
+    <p class="example"><b>Una venta de $1,000 más $160 de IVA.</b> Si recibes $1,160, el precio de tu trabajo sigue siendo $1,000. Para saber cuánto IVA corresponde pagar se revisa también el impuesto que puedes acreditar.</p>
+    <a class="source" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf">Consultar la Ley del IVA · PDF</a>
+   </article>
+   <article id="deduccion">
+    <span class="eyebrow">03 · Deducción</span>
+    <h2>Si pido factura, ¿ya lo puedo deducir?</h2>
+    <p>Una deducción permite restar un importe al calcular la base de un impuesto. La factura documenta la operación. Todavía hay que ver si el gasto o la inversión cumplen los requisitos y si tu régimen permite esa deducción.</p>
+    <p class="example"><b>Antes de comprar un auto para el negocio,</b> compara el uso que le darás, los pagos que puedes hacer y las condiciones de cada contrato. Pregunta qué se podría deducir y en qué periodo.</p>
+    <a class="source" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf">Consultar la Ley del ISR · PDF</a>
+   </article>
+   <article id="retencion">
+    <span class="eyebrow">04 · Retención</span>
+    <h2>¿Por qué recibí menos de lo que facturé?</h2>
+    <p>En ciertos pagos, el cliente debe separar una parte del importe y entregarla a la autoridad fiscal. Esa cantidad es una retención.</p>
+    <p class="example"><b>Si el depósito no coincide con el precio más IVA,</b> busca la línea de retenciones en tu factura. Compara el total final con el depósito y consulta cualquier diferencia.</p>
+    <a class="source" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf">Consultar la Ley del IVA, artículo 1-A · PDF</a>
+   </article>
+   <a class="back" href="prisma.html">Volver al mosaico de GCG</a>
+  </div>
+ </div>
+</main>
+<script>
+ function selectTopic(){
+   document.querySelectorAll('.guide nav a').forEach(a=>{
+     if(a.hash===(location.hash||'#isr'))a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current')
+   })
+ }
+ addEventListener('hashchange',selectTopic);selectTopic();
+</script>
+</body>
+</html>
